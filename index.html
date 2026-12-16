@@ -71,19 +71,36 @@ textarea:focus-visible{outline:3px solid #1240e0;outline-offset:1px}
 .warn a{color:inherit;font-weight:600}
 .warn{overflow-wrap:anywhere;background:#fff4cc;color:#5c4400;border-radius:12px;padding:10px 12px;font-size:14px}
 .box{background:var(--chip);border-radius:14px;padding:12px;margin-top:8px}
+main{position:relative}
+#apr{position:absolute;inset:0;z-index:5;background:var(--bg);overflow-y:auto;padding:20px max(16px,4vw) 40px}
+#apr .top{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#apr .top h2{margin:0 auto 0 0;font-size:32px}
+#apr select{font:16px Inter,sans-serif;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);padding:0 10px}
+.bulk{position:sticky;top:-20px;z-index:2;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--line);margin-bottom:6px}
+.bulk label{display:flex;gap:8px;align-items:center;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:4px 14px}
+.grid .task{margin:8px 0}
+.task .sel{width:20px;height:20px;accent-color:#1240e0}
+.cl{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;font:700 14px "Pixelify Sans",sans-serif;color:#fff;flex:none}
+.cA{background:#5a636b}.cB{background:#1240e0}.cC{background:#14897c}.cD{background:#e4572e}.cE{background:#9b1c1c}
+.acts{list-style:none;padding:0;margin:8px 0}.acts li{display:flex;gap:8px;align-items:flex-start;margin:4px 0;font-size:15px}
+.empty{text-align:center;padding:60px 16px;color:var(--mute)}
+.empty b{display:block;font:700 28px "Pixelify Sans",sans-serif;color:var(--ink);margin-bottom:6px}
 @media(max-width:820px){body{overflow:auto}main{grid-template-columns:1fr;grid-template-rows:62vh auto}aside{border-left:0;border-top:1px solid var(--line)}h1{font-size:22px}}
 </style>
 </head>
 <body>
 <header>
   <h1>Escritório SoftHouse<small>agentes virtuais em expediente</small></h1>
-  <button id="b-tarefas">Tarefas<span class="badge" id="n-apr" hidden></span></button>
+  <button id="b-apr">Aprovações<span class="badge" id="n-apr" hidden></span></button>
+  <button id="b-tarefas">Tarefas</button>
   <button id="b-reuniao">Reunião geral</button>
   <button id="b-cafe">Pausa para café</button>
   <button id="b-trabalho" class="on">Expediente</button>
   <div class="zoom"><button id="b-menos" aria-label="Diminuir zoom">−</button><button id="b-mais" aria-label="Aumentar zoom">+</button><button id="b-centro" style="width:auto;padding:0 12px;font-size:14px">Ver tudo</button></div>
 </header>
 <main>
+  <section id="apr" hidden aria-label="Central de aprovações"></section>
   <div id="wrap"><canvas id="c" aria-label="Planta isométrica do escritório com salas e agentes"></canvas><div id="hint">Arraste para mover, role para zoom, clique em alguém</div></div>
   <aside id="side" aria-live="polite"></aside>
 </main>
@@ -514,10 +531,11 @@ function cartao(t,comNome){
 }
 function ajusteForm(){
   if(!ajusteId||!byId[ajusteId])return'';
-  return `<div class="box"><b>Ajuste para: ${esc(byId[ajusteId].comando)}</b><textarea id="aj-txt" placeholder="O que deve mudar?"></textarea><div class="row"><button class="go" id="aj-ok">Enviar ajuste</button><button id="aj-x">Cancelar</button></div></div>`;
+  return `<div class="box"><b>Ajuste para: ${esc(byId[ajusteId].comando)}</b><textarea placeholder="O que deve mudar?" aria-label="Ajuste pedido"></textarea><div class="row"><button class="go" data-ajok="1">Enviar ajuste</button><button data-ajx="1">Cancelar</button></div></div>`;
 }
 function listaHTML(lst,comNome){return lst.length?lst.map(t=>cartao(t,comNome)).join(''):'<p class="note">Nenhuma tarefa ainda.</p>'}
 function atualizar(){
+  aprRender();
   if(view=='agente'&&sel){
     const l=$('tlist');if(l)l.innerHTML=listaHTML(tasks.filter(t=>t.agente==sel.id),false);
     const nt=$('n-tar');if(nt)nt.textContent=tasks.filter(t=>t.agente==sel.id).length||'';
@@ -532,6 +550,62 @@ function quadro(){
   <h3>Concluídas</h3>${listaHTML(g(['concluida']).slice(0,25),true)}
   ${g(['erro']).length?`<h3>Com erro</h3>${listaHTML(g(['erro']),true)}`:''}`;
 }
+/* ---------- central de aprovações ---------- */
+let aprAba='pend',fCls='',fAg='',marcadas=new Set();
+const maiorCls=t=>{const a=agById(t.agente);let m=a?.cls||'A';(t.acoes||[]).forEach(x=>{if(x.classe>m)m=x.classe});return m};
+function aprCard(t){
+  const a=agById(t.agente),m=maiorCls(t),R=a&&RM[a.room],pend=t.status=='aguardando';
+  return `<div class="task"><div class="th">${pend?`<input type="checkbox" class="sel" data-sel="${t.id}" ${marcadas.has(t.id)?'checked':''} aria-label="Selecionar">`:''}
+   <span class="cl c${m}" title="Classe mais alta envolvida">${m}</span><b>${esc(a?.n||t.agente)}</b><span class="note" style="margin:0">${esc(R?.name||'')}</span>
+   ${pend?'':`<span class="pill p-${t.status}">${t.decisao=='aprovada'?'Aprovada':t.decisao=='descartada'?'Descartada':ST[t.status]||''}</span>`}<time>${quando(t.atualizado||t.criado)}</time></div>
+   <p class="cmd">${esc(t.comando)}</p>${t.resumo?`<p>${esc(t.resumo)}</p>`:''}
+   ${t.acoes?.length?`<ul class="acts">${t.acoes.map(x=>`<li><span class="cl c${esc(x.classe)}">${esc(x.classe)}</span><span>${esc(x.descricao)}</span></li>`).join('')}</ul>`:''}
+   ${t.perguntas?.length?`<p class="warn">Perguntas: ${t.perguntas.map(esc).join(' · ')}</p>`:''}
+   ${m=='E'?'<p class="warn">Classe E: não aprove sem análise jurídica.</p>':''}
+   ${t.entregavel?`<details><summary>Ver entregável completo</summary><div class="deliv">${esc(t.entregavel)}</div><div class="row"><button data-copy="${t.id}">Copiar entregável</button></div></details>`:''}
+   ${pend?`<div class="row"><button class="ok" data-ok="${t.id}">Aprovar</button><button data-aj="${t.id}">Pedir ajuste</button><button data-rej="${t.id}">Descartar</button></div>`:''}</div>`;
+}
+function aprLista(){
+  let l=aprAba=='pend'?tasks.filter(t=>t.status=='aguardando'):tasks.filter(t=>t.decisao).sort((x,y)=>(y.atualizado||0)-(x.atualizado||0));
+  if(fCls)l=l.filter(t=>maiorCls(t)==fCls);if(fAg)l=l.filter(t=>t.agente==fAg);
+  return l;
+}
+function aprRender(){
+  const box=$('apr');if(box.hidden)return;
+  const l=aprLista(),pend=tasks.filter(t=>t.status=='aguardando').length;
+  [...marcadas].forEach(id=>{if(byId[id]?.status!='aguardando')marcadas.delete(id)});
+  $('apr-n').textContent=pend;$('apr-bulk').hidden=aprAba!='pend'||!l.length;
+  $('apr-k').textContent=marcadas.size;$('apr-all').checked=l.length>0&&l.every(t=>marcadas.has(t.id));
+  $('apr-list').innerHTML=l.length?`<div class="grid">${l.map(aprCard).join('')}</div>`:
+    `<div class="empty"><b>${aprAba=='pend'?'Nada esperando por você':'Nenhuma decisão ainda'}</b>${aprAba=='pend'?'Quando um agente entregar algo de classe B, D ou E, aparece aqui.':'As tarefas que você aprovar ou descartar ficam registradas aqui.'}</div>`;
+}
+function abrirApr(){
+  const box=$('apr');box.hidden=false;marcadas.clear();
+  box.innerHTML=`<div class="top"><h2>Aprovações</h2>
+   <nav class="tabs" style="margin:0;border:0"><button data-aaba="pend" class="${aprAba=='pend'?'on':''}">Pendentes <span id="apr-n"></span></button><button data-aaba="hist" class="${aprAba=='hist'?'on':''}">Histórico</button></nav>
+   <select id="f-cls" aria-label="Filtrar por classe"><option value="">Todas as classes</option>${'ABCDE'.split('').map(c=>`<option value="${c}" ${fCls==c?'selected':''}>Classe ${c}</option>`).join('')}</select>
+   <select id="f-ag" aria-label="Filtrar por agente"><option value="">Todos os agentes</option>${agents.filter(a=>a.st=='ativo').map(a=>`<option value="${a.id}" ${fAg==a.id?'selected':''}>${esc(a.n)}</option>`).join('')}</select>
+   <button id="apr-x">Fechar</button></div>
+   <div class="bulk" id="apr-bulk"><label><input type="checkbox" class="sel" id="apr-all"> Selecionar todas</label>
+   <button class="ok" id="apr-okall">Aprovar selecionadas (<span id="apr-k">0</span>)</button><button id="apr-rejall">Descartar selecionadas</button></div>
+   <p class="warn" id="msg" hidden></p><div id="ajw"></div><div id="apr-list"></div>`;
+  aprRender();
+}
+function fecharApr(){$('apr').hidden=true;$('apr').innerHTML='';ajusteId=null}
+addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('apr').hidden)fecharApr()});
+$('b-apr').onclick=()=>$('apr').hidden?abrirApr():fecharApr();
+$('apr').addEventListener('change',e=>{const t=e.target;
+  if(t.dataset.sel){t.checked?marcadas.add(t.dataset.sel):marcadas.delete(t.dataset.sel);aprRender()}
+  else if(t.id=='apr-all'){aprLista().forEach(x=>t.checked?marcadas.add(x.id):marcadas.delete(x.id));aprRender()}
+  else if(t.id=='f-cls'){fCls=t.value;aprRender()}else if(t.id=='f-ag'){fAg=t.value;aprRender()}});
+$('apr').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id=='apr-x')fecharApr();
+  else if(b.dataset.aaba){aprAba=b.dataset.aaba;abrirApr()}
+  else if(b.id=='apr-okall'||b.id=='apr-rejall'){const ids=[...marcadas];if(!ids.length)return;b.disabled=true;
+    for(const id of ids){await mudar(id,b.id=='apr-okall'?{status:'concluida',decisao:'aprovada',aprovadoEm:Date.now()}:{status:'rejeitada',decisao:'descartada'})}
+    marcadas.clear();aprRender()}
+  else acao(b)});
+
 function overview(){
   view='equipe';sel=null;selRoom=null;follow=null;ajusteId=null;
   side.innerHTML=`<h2>A equipe</h2><p>Clique em um agente para ver a ficha dele e dar um comando. O que for de classe B, D ou E volta para você aprovar.</p>
@@ -588,15 +662,19 @@ side.addEventListener('click',async e=>{
   else if(b.id=='b-seguir'){follow=follow==sel?null:sel;b.textContent=follow?'Parar de seguir':'Seguir com a câmera'}
   else if(b.id=='b-ver')showBoard();
   else if(b.id=='b-env'){const txt=$('cmd').value.trim();if(!txt){$('cmd').focus();return}const a=sel;b.disabled=true;draft='';$('cmd').value='';aba='comando';await comandar(a,txt,$('cx').checked);showAgent(a)}
-  else if(d.ok){await mudar(d.ok,{status:'concluida',decisao:'aprovada',aprovadoEm:Date.now()});const a=agById(byId[d.ok].agente);if(a)a.now='Tarefa aprovada'}
-  else if(d.rej){await mudar(d.rej,{status:'rejeitada',decisao:'descartada'})}
-  else if(d.aj){ajusteId=d.aj;const w=$('ajw');if(w){w.innerHTML=ajusteForm();$('aj-txt').focus()}}
-  else if(b.id=='aj-x'){ajusteId=null;$('ajw').innerHTML=''}
-  else if(b.id=='aj-ok'){const txt=$('aj-txt').value.trim();if(!txt)return;const t=byId[ajusteId];ajusteId=null;$('ajw').innerHTML='';
-    await mudar(t.id,{status:'pendente',ajuste:txt,versao:(t.versao||1)+1});fila.push(t.id);bombear()}
+  else acao(b);
+});
+async function acao(b){
+  const d=b.dataset,scope=b.closest('#apr')||side,w=scope.querySelector('#ajw');
+  if(d.ok){b.disabled=true;await mudar(d.ok,{status:'concluida',decisao:'aprovada',aprovadoEm:Date.now()});const a=agById(byId[d.ok].agente);if(a)a.now='Tarefa aprovada'}
+  else if(d.rej){b.disabled=true;await mudar(d.rej,{status:'rejeitada',decisao:'descartada'})}
+  else if(d.aj){ajusteId=d.aj;if(w){w.innerHTML=ajusteForm();w.querySelector('textarea').focus();w.scrollIntoView({block:'nearest'})}}
+  else if(d.ajx){ajusteId=null;if(w)w.innerHTML=''}
+  else if(d.ajok){const txt=w.querySelector('textarea').value.trim();if(!txt)return;const t=byId[ajusteId];ajusteId=null;w.innerHTML='';
+    await mudar(t.id,{status:'pendente',ajuste:txt,versao:(t.versao||1)+1,decisao:''});fila.push(t.id);bombear()}
   else if(d.re){fila.push(d.re);bombear();atualizar()}
   else if(d.copy){const t=byId[d.copy];try{await navigator.clipboard.writeText(t.entregavel||'');b.textContent='Copiado'}catch{b.textContent='Não deu para copiar'}}
-});
+}
 $('b-tarefas').onclick=showBoard;
 setInterval(()=>{if(sel&&$('now'))$('now').textContent=sel.now},800);
 
