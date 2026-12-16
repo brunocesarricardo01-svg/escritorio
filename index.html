@@ -653,6 +653,8 @@ function ajusteForm(){
 function listaHTML(lst,comNome){return lst.length?lst.map(t=>cartao(t,comNome)).join(''):'<p class="note">Nenhuma tarefa ainda.</p>'}
 function atualizar(){
   aprRender();
+  if(fEdit&&!$('ficha').hidden){const a=fEdit,l=$('f-tl');if(l)l.innerHTML=listaHTML(tasks.filter(t=>t.agente==a.id),false);const nt=$('f-ntar');if(nt)nt.textContent=tasks.filter(t=>t.agente==a.id).length;
+    const f=$('cmd-area');if(f)f.hidden=!sample;const w=$('sem-claude');if(w)w.hidden=!!sample}
   if(view=='agente'&&sel){
     const l=$('tlist');if(l)l.innerHTML=listaHTML(tasks.filter(t=>t.agente==sel.id),false);
     const nt=$('n-tar');if(nt)nt.textContent=tasks.filter(t=>t.agente==sel.id).length||'';
@@ -801,40 +803,23 @@ function abaHTML(a){
     <h3>Fora do escopo: ele para e chama alguém</h3><ul>${a.nao.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
   return `<div id="ajw">${ajusteForm()}</div><div id="tlist">${listaHTML(tasks.filter(t=>t.agente==a.id),false)}</div>`;
 }
-function showAgent(a){
-  view='agente';sel=a;selRoom=null;if(ajusteId&&byId[ajusteId]?.agente!=a.id)ajusteId=null;
-  const humano=a.st=='humano';
-  side.innerHTML=`<div class="who"><span id="av"></span><div><h2>${esc(a.n)}</h2><div>${esc(a.role)}</div></div></div>
-  <div class="row" style="margin-top:10px"><span class="sit s-${sitAgora(a)}">${a.st=='humano'?'Humano':SIT[sitAgora(a)]}</span><span class="tag planejado">N${a.nv} · ${esc(NIVEL[a.nv])}</span><button data-room="${a.room}" style="min-height:32px">${esc(RM[a.room].name)}</button><button id="b-editar" style="min-height:32px">Editar ficha</button></div>
-  ${a.sistema?`<div class="row"><a class="go" href="${esc(a.sistema)}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:10px;text-decoration:none;font-weight:600;font-size:14px">Abrir o projeto de ${esc(a.n)}</a></div>`:''}
-  ${humano?`<h3>Papel</h3><p>Pessoa responsável pela empresa. Aprova as tarefas de classe B, D e E que os agentes entregam.</p><div class="row"><button id="b-ver">Ver tarefas para aprovar</button><button data-back>Voltar à equipe</button></div>`:`
-  <p class="warn" id="msg" hidden></p>
-  <div id="cmd-area" ${sample?'':'hidden'}><h3>Dar um comando</h3><textarea id="cmd" placeholder="Ex.: Qualifique esta oportunidade: clínica com 3 unidades quer automatizar a confirmação de consultas pelo WhatsApp."></textarea>
-  <div class="row"><button class="go" id="b-env">Enviar para ${esc(a.n)}</button><button class="mic" data-mic="cmd">🎤 Falar</button><label style="display:flex;gap:6px;align-items:center;font-size:14px"><input type="checkbox" id="cx"> Tarefa difícil, pensar mais</label></div><p class="note mic-msg" hidden></p></div>
-  <p class="warn" id="sem-claude" ${sample?'hidden':''}>Para dar comandos, abra o escritório pelo <a href="https://claude.ai/artifact/7j9ptg3vXZindFdCveMU9k" target="_blank" rel="noopener">link do Claude</a>.</p>
-  <nav class="tabs"><button data-aba="comando" class="${aba=='comando'?'on':''}">Tarefas <span id="n-tar">${tasks.filter(t=>t.agente==a.id).length||''}</span></button><button data-aba="ficha" class="${aba=='ficha'?'on':''}">Ficha</button><button data-aba="skills" class="${aba=='skills'?'on':''}">Skills e conhecimento</button></nav>
-  <div id="aba">${abaHTML(a)}</div>
-  <div class="row"><button data-back>Voltar à equipe</button></div>`}`;
-  $('av').appendChild(mini(a));
-  const c=$('cmd');if(c){c.value=draft;c.oninput=()=>{draft=c.value}}
-}
+function showAgent(a){selRoom=null;if(ajusteId&&byId[ajusteId]?.agente!=a.id)ajusteId=null;abrirFicha(a);sel=a}
 side.addEventListener('click',async e=>{
   const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.painel){painel=d.painel;editSala=null;overview()}
   else if(d.ft){filtroT=d.ft;overview()}
   else if(d.novo)abrirFicha(null);
-  else if(d.contratar){const t=TALENTOS.find(x=>x.id==d.contratar);b.disabled=true;const{vale,...rest}=t;await salvarAgente(t.id,{...rest,contratado:true,demitido:false,em:Date.now()});painel='equipe';overview();const a=agById(t.id);if(a){showAgent(a);follow=a}}
+  else if(d.contratar){const t=TALENTOS.find(x=>x.id==d.contratar);b.disabled=true;const{vale,...rest}=t;await salvarAgente(t.id,{...rest,contratado:true,demitido:false,em:Date.now()});painel='equipe';overview();const a=agById(t.id);if(a){sel=a;follow=a}}
   else if(d.recontratar){await salvarAgente(d.recontratar,{demitido:false});filtroT='todos';painel='equipe';overview()}
   else if(d.editsala!==undefined){editSala=d.editsala||null;overview()}
   else if(d.salvarsala){const R=RM[d.salvarsala],n=$('es-n').value.trim(),ds=$('es-d').value.trim();if(!n)return;editSala=null;await salvarSala(R.id,{name:n,desc:ds})}
   else if(b.id=='b-editar')abrirFicha(sel);
   else if(d.room)showRoom(RM[d.room]);
-  else if(d.agent){const a=agById(d.agent);aba='comando';showAgent(a);const[x,y]=iso(a.x+.5,a.y+.5);focus(x,y-16,Math.min(cw/300,2.6))}
+  else if(d.agent){const a=agById(d.agent);showAgent(a);const[x,y]=iso(a.x+.5,a.y+.5);focus(x,y-16,Math.min(cw/300,2.6))}
   else if('back' in d)overview();
   else if(d.aba){aba=d.aba;showAgent(sel)}
   else if(b.id=='b-seguir'){follow=follow==sel?null:sel;b.textContent=follow?'Parar de seguir':'Seguir com a câmera'}
   else if(b.id=='b-ver')showBoard();
-  else if(b.id=='b-env'){if(rec)rec.stop();const txt=$('cmd').value.trim();if(!txt){$('cmd').focus();return}const a=sel;b.disabled=true;draft='';$('cmd').value='';aba='comando';await comandar(a,txt,$('cx').checked);showAgent(a)}
   else acao(b);
 });
 let rec=null,recBtn=null;
@@ -854,7 +839,7 @@ function ditar(ta,b){
   catch(e){msg('Não consegui ligar o microfone. Use o ditado do sistema: Windows + H.')}
 }
 async function acao(b){
-  const d=b.dataset,scope=b.closest('#apr')||side,w=scope.querySelector('#ajw');
+  const d=b.dataset,scope=b.closest('#apr')||b.closest('#ficha')||side,w=scope.querySelector('#ajw');
   if(d.ok){b.disabled=true;await mudar(d.ok,{status:'concluida',decisao:'aprovada',aprovadoEm:Date.now(),historico:registrar(byId[d.ok],{tipo:'aprovada'})});const a=agById(byId[d.ok].agente);if(a)a.now='Tarefa aprovada'}
   else if(d.rej){ajusteId=d.rej;formModo='descarte';if(w){w.innerHTML=ajusteForm();w.querySelector('textarea').focus();w.scrollIntoView({block:'nearest'})}}
   else if(d.rejok){const mot=w.querySelector('textarea').value.trim();const t=byId[ajusteId];ajusteId=null;w.innerHTML='';
@@ -903,39 +888,62 @@ window.claude?.use?.('db')?.then(d=>{if(!d)return;
   d.collection('salas').onSnapshot(snap=>{salasDocs={};snap.docs.forEach(x=>{const v=x.data();if(v&&v.id)salasDocs[v.id]=v});aplicarSalas();if(view=='equipe')overview()},()=>{});
 });
 let fEdit=null,fSit='trabalhando',fDias=[],fVis=null,fConf=false;
+const linhas=t=>String(t||'').split('\n').map(x=>x.replace(/^[-•*]\s*/,'').trim()).filter(Boolean);
+const skTxt=sk=>(sk||[]).map(([n,v])=>n+': '+v).join('\n');
+const skParse=t=>linhas(t).map(l=>{const m=l.match(/^(.*?)\s*[:\-–]\s*([1-5])\s*$/);return m?[m[1].trim(),+m[2]]:[l,3]}).slice(0,15);
 function abrirFicha(a){
   fEdit=a;fConf=false;fSit=a?.sit||'trabalhando';fDias=a?.dias?[...a.dias]:[1,2,3,4,5];fVis=a?{skin:a.skin,hair:a.hair}:{skin:pick(SK),hair:pick(HR)};
-  const box=$('ficha');box.hidden=false;renderFicha();
+  const box=$('ficha');box.hidden=false;box.innerHTML='';renderFicha();box.querySelector('.dlg').scrollTop=0;
 }
-function fichaVals(){return{n:$('f-n').value.trim(),role:$('f-role').value.trim(),room:$('f-room').value,cls:$('f-cls')?.value,nv:+$('f-nv').value,skill:$('f-skill').value.trim(),hIni:$('f-hi').value,hFim:$('f-hf').value,sistema:$('f-sis').value.trim()}}
+function fichaVals(){return{n:$('f-n').value.trim(),role:$('f-role').value.trim(),room:$('f-room').value,cls:$('f-cls')?.value,nv:+$('f-nv').value,skill:$('f-skill').value.trim(),hIni:$('f-hi').value,hFim:$('f-hf').value,sistema:$('f-sis').value.trim(),
+  entrega:$('f-ent').value,skills:$('f-sk').value,sabeT:$('f-sabe').value,naoT:$('f-nao').value}}
 function renderFicha(){
-  const a=fEdit,novo=!a,hum=a?.st=='humano';
-  const prev=$('f-n')?fichaVals():null;
-  const v=prev||{n:a?.n||'',role:a?.role||'',room:a?.room||'comercial',cls:a?.cls||'A',nv:a?.nv||1,skill:a?.skill||'',hIni:a?.hIni||'',hFim:a?.hFim||'',sistema:a?.sistema||''};
-  const R=RM[v.room];
-  $('ficha').innerHTML=`<div class="dlg" role="dialog" aria-modal="true" aria-label="Ficha"><button class="x" data-fx="1" aria-label="Fechar">×</button>
-  <div class="who"><canvas id="f-av" width="32" height="36"></canvas><div><h2 style="margin:0">${novo?'Novo agente':esc(a.n)}</h2><div style="font-size:14px;color:var(--mute)">${novo?'Cadastre um agente seu':esc(a.role)+' · '+esc(R.name)}</div>${a?`<div style="font-size:13px;color:var(--mute)">${esc(a.now||'')}</div>`:''}</div></div>
-  ${a&&!hum?`<div class="box2"><b>O que entrega</b>${esc(a.resp.join('. '))}</div><div class="box2 fora"><b>Fora do escopo</b>${esc(a.nao.join('. ')||'Nada definido ainda.')}</div>`:''}
+  const a=fEdit,novo=!a,hum=a?.st=='humano',dlg=$('ficha').querySelector('.dlg'),top=dlg?dlg.scrollTop:0;
+  const prev=$('f-n')?fichaVals():null,cx=$('cx')?.checked;
+  const v=prev||{n:a?.n||'',role:a?.role||'',room:a?.room||'comercial',cls:a?.cls||'A',nv:a?.nv||1,skill:a?.skill||'',hIni:a?.hIni||'',hFim:a?.hFim||'',sistema:a?.sistema||'',
+    entrega:(a?.resp||[]).join('\n'),skills:skTxt(a?.sk),sabeT:(a?.sabe||[]).join('\n'),naoT:(a?.nao||[]).join('\n')};
+  const R=RM[v.room],nt=a?tasks.filter(t=>t.agente==a.id).length:0,l=a&&!hum?licoes(a):null;
+  $('ficha').innerHTML=`<div class="dlg" role="dialog" aria-modal="true" aria-label="Ficha de ${esc(a?.n||'novo agente')}"><button class="x" data-fx="1" aria-label="Fechar">×</button>
+  <div class="who"><canvas id="f-av" width="32" height="36"></canvas><div><h2 style="margin:0">${novo?'Novo agente':esc(a.n)}</h2><div style="font-size:14px;color:var(--mute)">${novo?'Cadastre um agente seu':esc(a.role)+' · '+esc(R.name)}</div>${a?`<div style="font-size:13px;color:var(--mute)" id="now">${esc(a.now||'')}</div>`:''}</div></div>
+  ${a?`<div class="row" style="margin-top:10px"><span class="sit s-${sitAgora(a)}">${hum?'Humano':SIT[sitAgora(a)]}</span><span class="sit">N${a.nv} · ${esc(NIVEL[a.nv])}</span>${hum?'':`<span class="sit" title="${esc(CLS[a.cls])}">Classe ${a.cls}</span>`}${PY[a.id]?'<span class="sit">Também em Python</span>':''}</div>`:''}
+  ${a?.sistema?`<div class="row"><a class="go" href="${esc(a.sistema)}" target="_blank" rel="noopener" style="flex:1;display:flex;justify-content:center;align-items:center;min-height:44px;border-radius:10px;text-decoration:none;font-weight:600">Abrir o projeto de ${esc(a.n)}</a></div>`:''}
+  ${hum?`<div class="box2"><b>Papel</b>Responsável pela empresa. Aprova o que os agentes entregam nas classes B, D e E.</div><div class="row"><button class="go" data-fapr="1" style="flex:1">Abrir aprovações</button></div>`:''}
+  ${a&&!hum?`<p class="warn" id="msg" hidden></p>
+  <div id="cmd-area" ${sample?'':'hidden'}><label for="cmd">Dar um comando</label><textarea id="cmd" placeholder="Ex.: Qualifique esta oportunidade: clínica com 3 unidades quer automatizar a confirmação de consultas pelo WhatsApp."></textarea>
+  <div class="row" style="margin-top:8px"><button class="go" id="b-env">Enviar para ${esc(a.n)}</button><button class="mic" data-mic="cmd">🎤 Falar</button><label style="display:flex;gap:6px;align-items:center;font-size:14px;margin:0;text-transform:none;letter-spacing:0;font-family:Inter,sans-serif;color:var(--ink)"><input type="checkbox" id="cx" style="width:auto;min-height:0" ${cx?'checked':''}> Tarefa difícil, pensar mais</label></div><p class="note mic-msg" hidden></p></div>
+  <p class="warn" id="sem-claude" ${sample?'hidden':''} style="margin-top:12px">Para dar comandos, abra o escritório pelo <a href="https://claude.ai/artifact/7j9ptg3vXZindFdCveMU9k" target="_blank" rel="noopener">link do Claude</a>.</p>
+  <details ${nt?'open':''} style="margin-top:12px"><summary class="grp" style="margin:6px 0;cursor:pointer">Tarefas · <span id="f-ntar">${nt}</span></summary><div id="ajw">${ajusteForm()}</div><div id="f-tl">${listaHTML(tasks.filter(t=>t.agente==a.id),false)}</div></details>
+  <div class="box2"><b>O que entrega</b>${esc(a.resp.join('. ')||'Nada definido ainda.')}</div><div class="box2 fora"><b>Fora do escopo</b>${esc(a.nao.join('. ')||'Nada definido ainda.')}</div>
+  ${a.sk.length?`<label>Skills</label>${a.sk.map(([n,x])=>`<div class="skill"><span>${esc(n)}</span><span class="bar" title="${x} de 5"><i style="width:${x*20}%"></i></span></div>`).join('')}`:''}
+  ${a.sabe.length?`<label>O que ele conhece</label><ul style="font-size:14px">${a.sabe.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+  <label>Aprendeu com você</label>${l.total?`<ul style="font-size:14px">${[...l.ok,...l.aj,...l.no].map(x=>`<li>${esc(x.replace(/^- /,''))}</li>`).join('')}</ul>`:'<p class="note" style="margin:0">Ainda nada. Cada aprovação, ajuste ou descarte vira um aprendizado.</p>'}
+  <div class="grp" style="margin-top:22px;border-top:1px solid var(--line);padding-top:16px">Editar ficha</div>`:''}
   <label for="f-n">Nome exibido</label><input id="f-n" value="${esc(v.n)}">
   <label for="f-role">Função</label><input id="f-role" value="${esc(v.role)}">
   <label for="f-room">Departamento</label><select id="f-room">${ROOMS.filter(q=>!['descanso','reuniao','squad'].includes(q.id)).map(q=>`<option value="${q.id}" ${q.id==v.room?'selected':''}>${esc(q.name)}</option>`).join('')}</select>
-  ${hum?'':`<div class="hrs"><div><label for="f-nv">Nível</label><select id="f-nv">${Object.entries(NIVEL).map(([k,n])=>`<option value="${k}" ${k==v.nv?'selected':''}>N${k} · ${esc(n)}</option>`).join('')}</select></div>
-  <div><label for="f-cls">Classe de autonomia</label><select id="f-cls">${'ABCDE'.split('').map(c=>`<option value="${c}" ${c==v.cls?'selected':''}>${c}</option>`).join('')}</select></div></div>`}
-  ${hum?`<input type="hidden" id="f-nv" value="7">`:''}
+  ${hum?`<input type="hidden" id="f-nv" value="7">`:`<div class="hrs"><div><label for="f-nv">Nível</label><select id="f-nv">${Object.entries(NIVEL).map(([k,n])=>`<option value="${k}" ${k==v.nv?'selected':''}>N${k} · ${esc(n)}</option>`).join('')}</select></div>
+  <div><label for="f-cls">Classe de autonomia</label><select id="f-cls">${'ABCDE'.split('').map(c=>`<option value="${c}" ${c==v.cls?'selected':''}>${c} · ${esc(CLS[c].split(':')[0])}</option>`).join('')}</select></div></div>`}
   <label for="f-skill">Skill completa (escrita por você)</label><textarea id="f-skill" placeholder="Descreva tudo que este agente cobre, o que não cobre e o que entrega. Ele lê isso antes de cada tarefa.">${esc(v.skill)}</textarea>
+  <div ${hum?'hidden':''}>
+  <label for="f-sk">Skills, uma por linha com nota de 1 a 5</label><textarea id="f-sk" placeholder="Ex.: Redação de propostas: 5">${esc(v.skills)}</textarea>
+  <label for="f-ent">O que entrega, um item por linha</label><textarea id="f-ent" style="min-height:80px">${esc(v.entrega)}</textarea>
+  <label for="f-sabe">O que ele conhece, um item por linha</label><textarea id="f-sabe" style="min-height:80px">${esc(v.sabeT)}</textarea>
+  <label for="f-nao">Fora do escopo, um item por linha</label><textarea id="f-nao" style="min-height:80px">${esc(v.naoT)}</textarea>
+  </div>
   <label for="f-sis">Projeto ou sistema ligado</label><input id="f-sis" value="${esc(v.sistema)}" placeholder="https://... link do projeto em que ele trabalha">
   <label>Situação</label><div class="seg">${Object.entries(SIT).map(([k,n])=>`<button data-fsit="${k}" class="${fSit==k?'on':''}">${n}</button>`).join('')}</div>
   <label>Horário de trabalho</label><div class="hrs"><input id="f-hi" type="time" value="${esc(v.hIni)}" aria-label="Início"><input id="f-hf" type="time" value="${esc(v.hFim)}" aria-label="Fim"></div>
   <label>Dias</label><div class="dias">${DIAS.map((n,i)=>`<button data-fdia="${i}" class="${fDias.includes(i)?'on':''}" aria-pressed="${fDias.includes(i)}">${n}</button>`).join('')}</div>
   <p class="note" style="margin-top:8px">Fora do horário ou dos dias marcados, ele vai sozinho para o lounge. Deixe o horário vazio para trabalhar o dia todo.</p>
   <label>Visual</label><button data-fvis="1" style="width:100%">Sortear aparência</button>
-  ${a?.sistema?`<div class="row"><a class="go" href="${esc(a.sistema)}" target="_blank" rel="noopener" style="flex:1;display:flex;justify-content:center;align-items:center;min-height:44px;border-radius:10px;text-decoration:none;font-weight:600">Abrir o projeto de ${esc(a.n)}</a></div>`:''}
   <p class="warn" id="f-msg" hidden></p>
   ${fConf?`<div class="box2 fora"><b>Desligar ${esc(a.n)}?</b>Ele sai do escritório e vai para ex-colaboradores. As tarefas dele continuam no histórico e você pode recontratar depois.<div class="row"><button class="danger" data-fdeslok="1">Confirmar desligamento</button><button data-fdesl="0">Cancelar</button></div></div>`:''}
-  <div class="row"><button class="go" data-fsave="1" style="flex:1">${novo?'Contratar':'Salvar'}</button>${a?'<button data-floc="1">Localizar</button>':''}${a&&!hum&&!fConf?'<button class="danger" data-fdesl="1">Desligar</button>':''}</div></div>`;
+  <div class="row" style="position:sticky;bottom:-16px;background:var(--bg);padding:10px 0 4px;margin-bottom:-4px"><button class="go" data-fsave="1" style="flex:1">${novo?'Contratar':'Salvar'}</button>${a?'<button data-floc="1">Localizar</button>':''}${a&&!hum&&!fConf?'<button class="danger" data-fdesl="1">Desligar</button>':''}</div></div>`;
   const c=$('f-av').getContext('2d');drawAgent(c,{...(a||{st:'ativo',acc:''}),...fVis,shirt:a?.st=='humano'?a.shirt:corSala(v.room),moving:false,sitting:false,front:true,fx:1},16,33,0,false);
+  const cm=$('cmd');if(cm){cm.value=draft;cm.oninput=()=>{draft=cm.value}}
+  $('ficha').querySelector('.dlg').scrollTop=top;
 }
-function fecharFicha(){$('ficha').hidden=true;$('ficha').innerHTML='';fEdit=null}
+function fecharFicha(){if(rec)rec.stop();$('ficha').hidden=true;$('ficha').innerHTML='';fEdit=null;sel=null;follow=null}
 $('ficha').addEventListener('click',async e=>{
   if(e.target.id=='ficha'){fecharFicha();return}
   const b=e.target.closest('button');if(!b)return;const d=b.dataset;
@@ -944,17 +952,23 @@ $('ficha').addEventListener('click',async e=>{
   else if(d.fdia){const i=+d.fdia;fDias=fDias.includes(i)?fDias.filter(x=>x!=i):[...fDias,i].sort();renderFicha()}
   else if(d.fvis){fVis={skin:pick(SK),hair:pick(HR)};renderFicha()}
   else if(d.fdesl){fConf=d.fdesl=='1';renderFicha()}
+  else if(d.fapr){fecharFicha();abrirApr()}
   else if(d.fdeslok){const a=fEdit;fecharFicha();await salvarAgente(a.id,{demitido:true,n:a.n,role:a.role,room:a.room});overview()}
-  else if(d.floc){const a=fEdit;fecharFicha();showAgent(a);follow=a}
+  else if(d.floc){const a=fEdit;fecharFicha();sel=a;follow=a}
+  else if(b.id=='b-env'){if(rec)rec.stop();const txt=$('cmd').value.trim();if(!txt){$('cmd').focus();return}const a=fEdit;b.disabled=true;draft='';$('cmd').value='';await comandar(a,txt,$('cx').checked);
+    const det=$('f-tl')?.closest('details');if(det)det.open=true;b.disabled=false;atualizar()}
   else if(d.fsave){const v=fichaVals(),m=$('f-msg');
     if(!v.n||!v.role){m.textContent='Preencha o nome e a função.';m.hidden=false;return}
     if(v.sistema&&!/^https?:\/\//.test(v.sistema)){m.textContent='O link do projeto precisa começar com https://';m.hidden=false;return}
     if((v.hIni&&!v.hFim)||(!v.hIni&&v.hFim)){m.textContent='Preencha o início e o fim do horário, ou deixe os dois vazios.';m.hidden=false;return}
     b.disabled=true;
-    const patch={...v,sit:fSit,dias:fDias,...fVis};if(fEdit?.st=='humano'){delete patch.cls;delete patch.nv}
-    if(fEdit){await salvarAgente(fEdit.id,patch);const a=agById(fEdit.id);fecharFicha();if(a)showAgent(a)}
-    else{const id='ag-'+Date.now().toString(36);await salvarAgente(id,{...patch,contratado:true,demitido:false,em:Date.now(),resp:[v.role],acts:['Trabalhando: '+v.role],perfil:[v.nv,[],[],[]],sk:[],sabe:[],nao:[]});fecharFicha();painel='equipe';const a=agById(id);if(a){showAgent(a);follow=a}}
+    const{entrega,skills,sabeT,naoT,...base}=v;
+    const patch={...base,sit:fSit,dias:fDias,...fVis};
+    if(fEdit?.st=='humano'){delete patch.cls;delete patch.nv}else Object.assign(patch,{resp:linhas(entrega),sk:skParse(skills),sabe:linhas(sabeT),nao:linhas(naoT)});
+    if(fEdit){await salvarAgente(fEdit.id,patch);const a=agById(fEdit.id);if(a){fEdit=a;$('ficha').querySelector('#f-n').remove();renderFicha();const m2=$('f-msg');m2.textContent='Ficha salva.';m2.hidden=false}else fecharFicha()}
+    else{const id='ag-'+Date.now().toString(36);if(!patch.resp.length)patch.resp=[v.role];await salvarAgente(id,{...patch,contratado:true,demitido:false,em:Date.now(),acts:['Trabalhando: '+v.role],perfil:[v.nv,patch.sk,patch.sabe,patch.nao]});painel='equipe';overview();const a=agById(id);if(a){abrirFicha(a);sel=a;follow=a}else fecharFicha()}
   }
+  else acao(b);
 });
 $('ficha').addEventListener('change',e=>{if(e.target.id=='f-room')renderFicha()});
 addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('ficha').hidden)fecharFicha()});
