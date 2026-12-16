@@ -4,37 +4,52 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Escritório SoftHouse</title>
-<meta name="claude:search" content="Escritório virtual isométrico em pixel art de uma software house de agentes de IA, com salas por setor, reunião e descanso. Clique em um agente para ver nível, skills, o que ele conhece e o que está fora do escopo, e dar um comando; o agente executa com o Claude e o que exige aprovação vai para um quadro de tarefas. Lembra um jogo de escritório isométrico estilo hotel virtual.">
+<meta name="claude:search" content="Escritório virtual isométrico, em tons sóbrios, de uma software house de agentes de IA, com contratação, ficha editável, central de aprovações, com salas por setor, reunião e descanso. Clique em um agente para ver nível, skills, o que ele conhece e o que está fora do escopo, e dar um comando; o agente executa com o Claude e o que exige aprovação vai para um quadro de tarefas. Lembra um jogo de escritório isométrico estilo hotel virtual.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15191d);--ink:light-dark(#14171a,#eef1f3);--mute:light-dark(#5a636b,#a3adb5);--line:light-dark(#e4e7ea,#2a3138);--world:#203038;--chip:light-dark(#f2f4f6,#20262c)}
+:root{--pri:light-dark(#1f2933,#c9d3dd);--pri-ink:light-dark(#fff,#111);--amber:#c98a12;color-scheme:light dark;--bg:light-dark(#ffffff,#15191d);--ink:light-dark(#14171a,#eef1f3);--mute:light-dark(#5a636b,#a3adb5);--line:light-dark(#e4e7ea,#2a3138);--world:#e8eaed;--chip:light-dark(#f2f4f6,#20262c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column}
-header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 16px;background:#1240e0;color:#fff}
-h1{font:700 26px/1.05 "Pixelify Sans",Inter,sans-serif;margin:0 auto 0 0}
-h1 small{font:500 14px Inter,sans-serif;opacity:.8;margin-left:8px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:10px 18px;background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line);box-shadow:0 1px 8px rgba(0,0,0,.05);position:relative;z-index:6}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{display:grid;grid-template-columns:repeat(2,11px);gap:3px}.logo i{width:11px;height:11px;border-radius:2px;background:var(--ink)}
+h1{font:700 24px/1 "Barlow Condensed",Inter,sans-serif;margin:0;letter-spacing:.02em;text-transform:uppercase}
+.brand small,.clock small,.k small{display:block;font:600 12px "Barlow Condensed",Inter,sans-serif;letter-spacing:.12em;color:var(--mute);text-transform:uppercase}
+.clock{padding:0 18px;border-left:1px solid var(--line);border-right:1px solid var(--line);text-align:center}
+.clock b{font:600 24px/1 "Barlow Condensed",Inter,sans-serif}
+.kpis{display:flex;gap:8px;margin-left:auto}
+.k{min-width:98px;text-align:center;border:1px solid var(--line);border-radius:12px;padding:6px 10px}
+.k b{display:block;font:700 24px/1 "Barlow Condensed",Inter,sans-serif}
+.k.g{border-color:#9fd8bd;background:light-dark(#f0faf5,#13261d)}.k.g b{color:#16835a}
+.k.a{border-color:#f0d28e;background:light-dark(#fffaf0,#2a2412)}.k.a b{color:var(--amber)}
+.hbtns{display:flex;flex-wrap:wrap;gap:6px}
 button{font:600 14px Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:10px;border:0;cursor:pointer;background:var(--chip);color:var(--ink)}
-header button{background:rgba(255,255,255,.14);color:#fff}
-header button:hover{background:rgba(255,255,255,.26)}
-header button.on{background:#ffd84a;color:#14171a}
-button:focus-visible{outline:3px solid #ffd84a;outline-offset:2px}
-.zoom button{width:40px;padding:0;font-size:20px}
-.zoom{display:flex;gap:4px}
+header button{background:var(--chip);color:var(--ink);border:1px solid var(--line)}
+header button:hover{border-color:var(--mute)}
+header button.on{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}
+header #b-apr{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}
+button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.zoom{position:absolute;right:14px;bottom:14px;display:flex;flex-direction:column;gap:8px}
+.zoom button{width:44px;height:44px;padding:0;font-size:20px;background:#fff;color:#1f2933;border:1px solid #d7dade;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+#legend{position:absolute;left:14px;top:14px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;max-height:calc(100% - 90px);overflow:auto}
+#legend button{display:flex;align-items:center;gap:8px;min-height:32px;padding:0 12px;background:rgba(255,255,255,.94);color:#2b3138;border:1px solid #dfe2e6;border-radius:8px;font:600 13px "Barlow Condensed",Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+#legend i{width:10px;height:10px;border-radius:3px}
+#legend button:hover,#legend button.on{border-color:#1f2933}
 main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 340px;min-height:0}
 #wrap{position:relative;background:var(--world);min-height:0;overflow:hidden}
 canvas#c{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
 canvas#c.drag{cursor:grabbing}canvas#c.hand{cursor:pointer}
-#hint{position:absolute;left:12px;bottom:10px;color:#cfe0e6;font-size:13px;pointer-events:none}
+#hint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:#fff;color:#1f2933;border:1px solid #dfe2e6;border-radius:12px;padding:10px 18px;font-size:14px;font-weight:500;box-shadow:0 2px 10px rgba(0,0,0,.08);pointer-events:none;white-space:nowrap}
 aside{border-left:1px solid var(--line);overflow-y:auto;padding:18px 18px 28px}
-h2{font:700 24px/1.1 "Pixelify Sans",Inter,sans-serif;margin:4px 0 6px}
+h2{font:700 24px/1.1 "Barlow Condensed",Inter,sans-serif;margin:4px 0 6px}
 h3{font-size:14px;margin:18px 0 6px;color:var(--mute);font-weight:600}
 p{margin:0 0 10px}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
 .stats div{background:var(--chip);border-radius:12px;padding:10px}
-.stats b{display:block;font:700 28px/1 "Pixelify Sans",sans-serif}
+.stats b{display:block;font:700 28px/1 "Barlow Condensed",sans-serif}
 .stats span{font-size:13px;color:var(--mute)}
 .list{display:flex;flex-direction:column;gap:6px}
 .list button{display:flex;align-items:center;gap:10px;text-align:left;font-weight:400;width:100%;padding:6px 10px}
@@ -48,26 +63,26 @@ ul{margin:0;padding-left:18px}
 .now{background:var(--chip);border-radius:12px;padding:10px 12px}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .note{font-size:13px;color:var(--mute);margin-top:16px}
-.cls{font:700 18px "Pixelify Sans",sans-serif;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;background:#1240e0;color:#fff;margin-right:8px;vertical-align:middle}
+.cls{font:700 18px "Barlow Condensed",sans-serif;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;background:#3d5a80;color:#fff;margin-right:8px;vertical-align:middle}
 nav.tabs{display:flex;gap:4px;margin:16px 0 8px;border-bottom:1px solid var(--line)}
 nav.tabs button{background:none;border-radius:8px 8px 0 0;min-height:38px;padding:0 12px;color:var(--mute)}
-nav.tabs button.on{color:var(--ink);box-shadow:inset 0 -3px 0 #1240e0}
+nav.tabs button.on{color:var(--ink);box-shadow:inset 0 -3px 0 var(--pri)}
 textarea{width:100%;font:16px/1.45 Inter,sans-serif;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);resize:vertical;min-height:84px}
-textarea:focus-visible{outline:3px solid #1240e0;outline-offset:1px}
-.go{background:#1240e0;color:#fff}.go:disabled{opacity:.5;cursor:default}
+textarea:focus-visible{outline:3px solid var(--pri);outline-offset:1px}
+.go{background:var(--pri);color:var(--pri-ink)}.go:disabled{opacity:.5;cursor:default}
 .ok{background:#1e9e5a;color:#fff}.no{background:#e4572e;color:#fff}
 .skill{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:10px;align-items:center;margin:6px 0;font-size:15px}
-.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:#1240e0}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--pri)}
 .task{border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
 .task .th{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:14px}
 .task time{color:var(--mute);font-size:13px;margin-left:auto}
 .task .cmd{font-weight:600;margin:8px 0 4px}
-.task details{margin-top:6px}.task summary{cursor:pointer;color:#1240e0;font-weight:600;font-size:14px;min-height:32px;display:flex;align-items:center}
+.task details{margin-top:6px}.task summary{cursor:pointer;color:var(--pri);font-weight:600;font-size:14px;min-height:32px;display:flex;align-items:center}
 .deliv{white-space:pre-wrap;background:var(--chip);border-radius:10px;padding:10px 12px;font-size:15px;max-height:420px;overflow:auto}
 .pill{font-size:13px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--chip)}
-.p-aguardando{background:#ffe9a6;color:#6b4d00}.p-executando,.p-pendente{background:#dbe5ff;color:#1240e0}.p-concluida{background:#d6f5e3;color:#0d6b3a}.p-erro,.p-rejeitada{background:#ffe0d6;color:#9b2c0c}
+.p-aguardando{background:#ffe9a6;color:#6b4d00}.p-executando,.p-pendente{background:#e1e8f0;color:#2c4a6b}.p-concluida{background:#d6f5e3;color:#0d6b3a}.p-erro,.p-rejeitada{background:#ffe0d6;color:#9b2c0c}
 .badge[hidden]{display:none}
-.badge{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#ffd84a;color:#14171a;font-size:13px;margin-left:6px}
+.badge{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#f2b631;color:#14171a;font-size:13px;margin-left:6px}
 .warn a{color:inherit;font-weight:600}
 .warn{overflow-wrap:anywhere;background:#fff4cc;color:#5c4400;border-radius:12px;padding:10px 12px;font-size:14px}
 .box{background:var(--chip);border-radius:14px;padding:12px;margin-top:8px}
@@ -80,37 +95,68 @@ main{position:relative}
 .bulk label{display:flex;gap:8px;align-items:center;font-size:15px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:4px 14px}
 .grid .task{margin:8px 0}
-.task .sel{width:20px;height:20px;accent-color:#1240e0}
-.cl{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;font:700 14px "Pixelify Sans",sans-serif;color:#fff;flex:none}
-.cA{background:#5a636b}.cB{background:#1240e0}.cC{background:#14897c}.cD{background:#e4572e}.cE{background:#9b1c1c}
+.task .sel{width:20px;height:20px;accent-color:var(--pri)}
+.cl{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;font:700 14px "Barlow Condensed",sans-serif;color:#fff;flex:none}
+.cA{background:#6b737b}.cB{background:#3d5a80}.cC{background:#2f6f68}.cD{background:#b5562f}.cE{background:#8a1c1c}
 .acts{list-style:none;padding:0;margin:8px 0}.acts li{display:flex;gap:8px;align-items:flex-start;margin:4px 0;font-size:15px}
 .mic.rec{background:#e4572e;color:#fff}
 .trail{list-style:none;padding:0;margin:6px 0;font-size:14px}.trail li{margin:3px 0;color:var(--mute)}.trail b{color:var(--ink)}
 .rank{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 14px}.rank th,.rank td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}.rank th{font-size:13px;color:var(--mute);font-weight:600}.rank td.n{text-align:right;font-variant-numeric:tabular-nums}
 .licoes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:8px;margin-bottom:10px}.licoes div{background:var(--chip);border-radius:12px;padding:10px 12px;font-size:14px}
+.ptabs{display:grid;grid-template-columns:repeat(3,1fr);margin:-18px -18px 14px;border-bottom:1px solid var(--line);position:sticky;top:-18px;background:var(--bg);z-index:2}
+.ptabs button{background:none;border-radius:0;min-height:48px;font:600 15px "Barlow Condensed",Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.ptabs button.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink)}
+.cap{font:700 18px "Barlow Condensed",Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin:6px 0 6px}
+.grp{display:flex;align-items:center;gap:8px;font:600 14px "Barlow Condensed",Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:18px 0 8px}.grp i{width:10px;height:10px;border-radius:3px}
+.card{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:8px 0;background:var(--bg)}
+.card h4{margin:0;font:700 16px "Barlow Condensed",Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;gap:8px}.card h4 i{width:10px;height:10px;border-radius:3px;flex:none}
+.card p{font-size:14px;margin:4px 0}
+.occ{height:4px;border-radius:2px;background:var(--line);overflow:hidden;margin-top:8px}.occ i{display:block;height:100%;background:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips button{min-height:34px;border-radius:99px;border:1px solid var(--line);background:var(--bg);font-weight:500}.chips button.on{border-color:var(--ink);background:var(--chip);font-weight:600}
+.pess{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font-weight:400;padding:6px 10px;min-height:48px}
+.pess canvas{width:28px;height:32px;flex:none;image-rendering:auto}.pess span{flex:1;line-height:1.25}.pess small{display:block;color:var(--mute);font-size:13px}
+.sit{font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--chip);color:var(--mute);white-space:nowrap}
+.s-trabalhando{background:#e3f4ec;color:#16835a}.s-descanso{background:#fbf1dc;color:#8a5d08}.s-reuniao{background:#e8e6f4;color:#4b4380}.s-offline{background:#eceef1;color:#6b737b}
+.vale{border-left:3px solid var(--line);padding-left:10px;color:var(--mute);font-size:14px;margin:8px 0}
+#ficha{position:absolute;inset:0;z-index:7;background:rgba(20,23,26,.28);display:grid;place-items:center;padding:16px;overflow:auto}
+#ficha[hidden]{display:none}
+#ficha .dlg{width:min(460px,100%);max-height:100%;overflow:auto;background:var(--bg);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.25);padding:18px 18px 16px;position:relative}
+#ficha label{display:block;font:600 12px "Barlow Condensed",Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:14px 0 6px}
+#ficha input,#ficha select{width:100%;font:15px Inter,sans-serif;min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px}
+#ficha textarea{min-height:110px;font-size:15px;background:var(--bg)}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.seg button,.dias button{border:1px solid var(--line);background:var(--bg);font-weight:500}.seg button.on,.dias button.on{background:var(--chip);border-color:var(--ink);font-weight:700}
+.dias{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.hrs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.box2{background:var(--chip);border-radius:12px;padding:10px 12px;font-size:14px;margin-top:10px}.box2 b{display:block;font:600 12px "Barlow Condensed",Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:2px}
+.box2.fora{background:light-dark(#fff6f1,#2a1a14);border:1px solid #f0c3ad}
+.x{position:absolute;right:10px;top:10px;width:40px;padding:0;background:none;font-size:20px}
+.danger{background:var(--bg);border:1px solid #e3a99a;color:#a2381c}
 .empty{text-align:center;padding:60px 16px;color:var(--mute)}
-.empty b{display:block;font:700 28px "Pixelify Sans",sans-serif;color:var(--ink);margin-bottom:6px}
-@media(max-width:820px){body{overflow:auto}main{grid-template-columns:1fr;grid-template-rows:62vh auto}aside{border-left:0;border-top:1px solid var(--line)}h1{font-size:22px}}
+.empty b{display:block;font:700 28px "Barlow Condensed",sans-serif;color:var(--ink);margin-bottom:6px}
+@media(max-width:1100px){.clock{display:none}#legend{display:none}}@media(max-width:820px){.kpis{display:none}#legend{display:none}#hint{white-space:normal;width:max-content;max-width:80%}body{overflow:auto}main{grid-template-columns:1fr;grid-template-rows:62vh auto}aside{border-left:0;border-top:1px solid var(--line)}h1{font-size:22px}}
 </style>
 </head>
 <body>
 <header>
-  <h1>Escritório SoftHouse<small>agentes virtuais em expediente</small></h1>
-  <button id="b-apr">Aprovações<span class="badge" id="n-apr" hidden></span></button>
+  <div class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span><div><h1>SoftHouse · HQ</h1><small>Apps, sistemas e BPO com agentes virtuais</small></div></div>
+  <div class="clock"><b id="hora">--:--</b><small id="turno">Expediente</small></div>
+  <div class="kpis"><div class="k g"><b id="k-trab">0</b><small>Trabalhando</small></div><div class="k a"><b id="k-desc">0</b><small>Descanso</small></div><div class="k"><b id="k-reu">0</b><small>Em reunião</small></div></div>
+  <div class="hbtns"><button id="b-apr">Aprovações<span class="badge" id="n-apr" hidden></span></button>
   <button id="b-tarefas">Tarefas</button>
   <button id="b-reuniao">Reunião geral</button>
   <button id="b-cafe">Pausa para café</button>
-  <button id="b-trabalho" class="on">Expediente</button>
-  <div class="zoom"><button id="b-menos" aria-label="Diminuir zoom">−</button><button id="b-mais" aria-label="Aumentar zoom">+</button><button id="b-centro" style="width:auto;padding:0 12px;font-size:14px">Ver tudo</button></div>
+  <button id="b-trabalho" class="on">Expediente</button></div>
 </header>
 <main>
   <section id="apr" hidden aria-label="Central de aprovações"></section>
-  <div id="wrap"><canvas id="c" aria-label="Planta isométrica do escritório com salas e agentes"></canvas><div id="hint">Arraste para mover, role para zoom, clique em alguém</div></div>
+  <section id="ficha" hidden aria-label="Ficha do agente"></section>
+  <div id="wrap"><canvas id="c" aria-label="Planta isométrica do escritório com salas e agentes"></canvas><nav id="legend" aria-label="Salas"></nav><div id="hint">Clique num agente para abrir a ficha. Arraste para andar pelo andar.</div>
+  <div class="zoom"><button id="b-mais" aria-label="Aumentar zoom">+</button><button id="b-menos" aria-label="Diminuir zoom">−</button><button id="b-centro" aria-label="Ver o andar inteiro" style="font-size:16px">⛶</button></div></div>
   <aside id="side" aria-live="polite"></aside>
 </main>
 <script>
 {
-const TW=32,TH=16,W=46,H=32;
+const TW=32,TH=16,W=46,H=42;
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const iso=(x,y)=>[(x-y)*TW/2,(x+y)*TH/2];
@@ -124,18 +170,20 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const CLS={A:'Informativa: só consulta e explica, sem efeito externo',B:'Preparatória: faz rascunhos que uma pessoa aprova antes do envio',C:'Operacional reversível: age com permissões restritas, log e reversão',D:'Impacto relevante: dinheiro ou acesso, só com aprovação explícita',E:'Alto impacto: não é delegado sem análise jurídica'};
 
 const ROOMS=[
- {id:'recepcao',name:'Recepção',c:0,r:0,floor:'#eadfca',acc:'#e9a21b',kind:'recepcao',desc:'Entrada do escritório. Primeiro contato com quem chega por site, e-mail ou WhatsApp.'},
- {id:'direcao',name:'Direção',c:1,r:0,floor:'#c39a6b',acc:'#2f4858',kind:'direcao',desc:'Estratégia, apetite a risco, portfólio e aprovação do que os agentes não decidem sozinhos.'},
- {id:'comercial',name:'Comercial e Marketing',c:2,r:0,floor:'#f6cdbd',acc:'#e4572e',kind:'work',desc:'Gera e qualifica oportunidades, monta propostas e vende só o que a entrega consegue cumprir.'},
- {id:'produto',name:'Produto e Descoberta',c:3,r:0,floor:'#f7e3a1',acc:'#d98e04',kind:'work',desc:'Transforma o problema do cliente em escopo, mapa de processo, riscos e plano de piloto.'},
- {id:'engenharia',name:'Engenharia',c:0,r:1,floor:'#c4daec',acc:'#2b6cb0',kind:'eng',desc:'Constrói apps, sistemas, integrações e cuida de deploy, versões e observabilidade.'},
- {id:'qualidade',name:'Qualidade e Avaliação',c:1,r:1,floor:'#d8cbf2',acc:'#6b4fbb',kind:'work',desc:'Testa casos típicos, exceções e ataques antes de qualquer versão ir para produção.'},
- {id:'reuniao',name:'Sala de reunião',c:2,r:1,floor:'#d9d9de',acc:'#30343a',kind:'reuniao',desc:'Reunião semanal de portfólio, planejamento dos squads e revisão de agentes em produção.'},
- {id:'descanso',name:'Sala de descanso',c:3,r:1,floor:'#9fd07f',acc:'#ff7a2f',kind:'descanso',desc:'Café, pingue-pongue, pufes, fliperama e cápsula de cochilo.'},
- {id:'operacoes',name:'Operações e Sucesso do Cliente',c:0,r:2,floor:'#bfe3d2',acc:'#14897c',kind:'work',desc:'Suporte, incidentes e acompanhamento de adoção e satisfação dos clientes.'},
- {id:'bpo',name:'BPO',c:1,r:2,floor:'#f4cfe4',acc:'#c2407e',kind:'work',desc:'Execução de processos de backoffice dos clientes, com supervisão e trilha de auditoria.'},
- {id:'seguranca',name:'Segurança e Governança',c:2,r:2,floor:'#cdd2da',acc:'#3d4a5c',kind:'sec',desc:'Inventário de agentes, fichas operacionais, acessos, segredos e LGPD.'},
- {id:'financeiro',name:'Financeiro e Pessoas',c:3,r:2,floor:'#dce8b8',acc:'#6c8a1f',kind:'work',desc:'Caixa, faturamento, margem por cliente, capacidade e contratações.'},
+ {id:'recepcao',name:'Recepção',c:0,r:0,floor:'#efe9df',acc:'#8a6a4f',kind:'recepcao',desc:'Entrada do escritório. Primeiro contato com quem chega por site, e-mail ou WhatsApp.'},
+ {id:'direcao',name:'Diretoria',c:1,r:0,floor:'#efe9df',acc:'#5b4636',kind:'direcao',desc:'Estratégia, apetite a risco, portfólio e aprovação do que os agentes não decidem sozinhos.'},
+ {id:'comercial',name:'Comercial e Marketing',c:2,r:0,floor:'#efe9df',acc:'#9a6240',kind:'work',desc:'Gera e qualifica oportunidades, monta propostas e vende só o que a entrega consegue cumprir.'},
+ {id:'produto',name:'Produto e Descoberta',c:3,r:0,floor:'#efe9df',acc:'#a07d36',kind:'work',desc:'Transforma o problema do cliente em escopo, mapa de processo, riscos e plano de piloto.'},
+ {id:'engenharia',name:'Engenharia',c:0,r:1,floor:'#eef0f3',acc:'#3d5a80',kind:'eng',desc:'Constrói apps, sistemas, integrações e cuida de deploy, versões e observabilidade.'},
+ {id:'qualidade',name:'Qualidade e Avaliação',c:1,r:1,floor:'#eef0f3',acc:'#5b5577',kind:'work',desc:'Testa casos típicos, exceções e ataques antes de qualquer versão ir para produção.'},
+ {id:'squad',name:'Sala de squads',c:2,r:1,floor:'#eef0f3',acc:'#4a525c',kind:'squad',desc:'Reuniões pequenas dos squads: planejamento do sprint, revisão de entregas e alinhamentos rápidos.'},
+ {id:'seguranca',name:'Segurança e Governança',c:3,r:1,floor:'#eef0f3',acc:'#3a414b',kind:'sec',desc:'Inventário de agentes, fichas operacionais, acessos, segredos e LGPD.'},
+ {id:'operacoes',name:'Operações e Sucesso do Cliente',c:0,r:2,floor:'#efe9df',acc:'#2f6f68',kind:'work',desc:'Suporte, incidentes e acompanhamento de adoção e satisfação dos clientes.'},
+ {id:'bpo',name:'BPO',c:1,r:2,floor:'#efe9df',acc:'#6f4e62',kind:'work',desc:'Execução de processos de backoffice dos clientes, com supervisão e trilha de auditoria.'},
+ {id:'financeiro',name:'Financeiro e Pessoas',c:2,r:2,floor:'#efe9df',acc:'#55683a',kind:'work',desc:'Caixa, faturamento, margem por cliente, capacidade e contratações.'},
+ {id:'treino',name:'Treinamento e Evolução',c:3,r:2,floor:'#eef0f3',acc:'#4f6b7a',kind:'treino',desc:'Onde os agentes treinam skills novas, revisam lições das suas decisões e sobem de nível.'},
+ {id:'reuniao',name:'Sala de reunião geral',c:0,r:3,w:20,floor:'#f1f2f4',acc:'#2b2f36',kind:'reuniao',desc:'Cabe a equipe inteira: reunião semanal de portfólio, alinhamentos gerais e apresentações.'},
+ {id:'descanso',name:'Lounge',c:2,r:3,w:20,floor:'#f0ebe3',acc:'#7a6a58',kind:'descanso',desc:'Café, sinuca, pebolim, sofás e cápsula de descanso.'},
 ];
 const RM=Object.fromEntries(ROOMS.map(r=>[r.id,r]));
 
@@ -192,6 +240,22 @@ const PERFIL={
  pessoas:[2,[['Capacidade',4],['Descrição de vagas',4],['Integração',3]],['Política de contratação do documento'],['Salários e demissões, que são do Bruno']],
 };
 const PY={qualificador:1,descoberta:1};
+const TALENTOS=[
+ {id:'sdr',n:'SDR',role:'Pré-vendas e prospecção',room:'comercial',cls:'B',acc:'headset',vale:'Enche a agenda do Comercial com conversas qualificadas.',resp:['Pesquisa empresas do perfil ideal','Prepara abordagens para aprovação'],acts:['Pesquisando contas','Escrevendo abordagem'],perfil:[1,[['Prospecção',4],['Pesquisa de contas',4],['Cadência',3]],['Perfil de cliente ideal da SoftHouse'],['Enviar mensagens sem aprovação','Preço e proposta']]},
+ {id:'ux',n:'Designer UX/UI',role:'Experiência e interface',room:'produto',cls:'B',vale:'Protótipos e telas antes da Engenharia começar, menos retrabalho.',resp:['Desenha fluxos e telas','Valida protótipo com o cliente'],acts:['Desenhando protótipo','Revisando fluxo de cadastro'],perfil:[3,[['UX research',4],['UI e design system',5],['Prototipação',5]],['Boas práticas de usabilidade e acessibilidade'],['Código de produção','Prazo e preço']]},
+ {id:'pm',n:'Gerente de Projetos',role:'Prazos, riscos e entregas',room:'produto',cls:'B',acc:'glasses',vale:'Um responsável pelo cronograma de cada cliente.',resp:['Monta e acompanha o cronograma','Reporta riscos e desvios'],acts:['Atualizando cronograma','Preparando status report'],perfil:[4,[['Planejamento',5],['Gestão de riscos',4],['Comunicação com cliente',4]],['Ciclo de vida do projeto da SoftHouse'],['Mudar escopo sem aprovação']]},
+ {id:'techlead',n:'Tech Lead',role:'Arquitetura e revisão de código',room:'engenharia',cls:'C',acc:'glasses',vale:'Padroniza a arquitetura e revisa o código dos outros devs.',resp:['Define a arquitetura de cada projeto','Revisa pull requests'],acts:['Revisando pull request','Desenhando arquitetura'],perfil:[5,[['Arquitetura',5],['Code review',5],['Mentoria',4]],['Arquitetura de referência e padrões de engenharia'],['Publicar em produção sem aprovação']]},
+ {id:'dados',n:'Engenheiro de Dados',role:'Dados, ETL e relatórios',room:'engenharia',cls:'C',vale:'Organiza os dados dos clientes para painéis e automações.',resp:['Cria pipelines e modelos de dados','Monta relatórios e painéis'],acts:['Montando pipeline','Modelando tabelas'],perfil:[3,[['SQL',5],['ETL',4],['BI',4]],['Boas práticas de qualidade de dados'],['Dados pessoais sem base legal']]},
+ {id:'rpa',n:'Automação RPA',role:'Robôs e automações de processo',room:'engenharia',cls:'C',acc:'headset',vale:'Automatiza tarefas repetitivas dos processos de BPO.',resp:['Constrói robôs para rotinas repetitivas','Monitora falhas dos robôs'],acts:['Gravando automação','Corrigindo robô'],perfil:[2,[['RPA',4],['Integrações',4],['Mapeamento de rotinas',3]],['Processos documentados dos clientes'],['Rodar robô em produção sem aprovação']]},
+ {id:'qa-auto',n:'QA de Automação',role:'Testes automatizados',room:'qualidade',cls:'A',vale:'Testes que rodam sozinhos a cada versão.',resp:['Escreve testes automatizados','Mantém a suíte verde'],acts:['Escrevendo teste E2E','Investigando teste instável'],perfil:[2,[['Testes E2E',4],['Testes de API',4],['CI',3]],['Pirâmide de testes'],['Corrigir código de produção']]},
+ {id:'n2',n:'Suporte N2',role:'Incidentes técnicos',room:'operacoes',cls:'C',vale:'Resolve o que o Suporte N1 não consegue, sem chamar a Engenharia.',resp:['Investiga incidentes técnicos','Executa correções documentadas'],acts:['Analisando logs','Aplicando correção'],perfil:[2,[['Diagnóstico',4],['Logs e monitoramento',4],['Runbooks',4]],['Runbooks de cada cliente'],['Mudanças fora do runbook']]},
+ {id:'bpo-fiscal',n:'Analista Fiscal BPO',role:'Rotinas fiscais dos clientes',room:'bpo',cls:'C',vale:'Apuração e obrigações fiscais na operação BPO.',resp:['Apura impostos e confere guias','Prepara obrigações acessórias'],acts:['Conferindo guia','Apurando impostos'],perfil:[2,[['Apuração de impostos',4],['Obrigações acessórias',4],['Conferência',4]],['Rotina fiscal dos clientes de BPO'],['Pagar guias sem aprovação']]},
+ {id:'bpo-folha',n:'Analista de Folha BPO',role:'Folha e departamento pessoal',room:'bpo',cls:'C',vale:'Folha, admissões e férias dos clientes de BPO.',resp:['Processa a folha mensal','Cuida de admissões e férias'],acts:['Fechando folha','Lançando férias'],perfil:[2,[['Folha de pagamento',4],['eSocial',4],['Admissão e férias',4]],['Calendário de DP dos clientes'],['Pagamentos e rescisões sem aprovação']]},
+ {id:'bpo-fin',n:'Analista Financeiro BPO',role:'Contas a pagar e receber',room:'bpo',cls:'D',vale:'Contas a pagar e receber dos clientes, sempre com aprovação.',resp:['Agenda pagamentos para aprovação','Concilia recebimentos'],acts:['Agendando pagamentos','Conciliando recebíveis'],perfil:[2,[['Contas a pagar',4],['Contas a receber',4],['Conciliação',4]],['Fluxo financeiro dos clientes'],['Pagar sem aprovação explícita']]},
+ {id:'juridico',n:'Jurídico e Contratos',role:'Contratos e LGPD',room:'seguranca',cls:'A',acc:'glasses',vale:'Revisão de contratos e cláusulas de dados antes de assinar.',resp:['Revisa minutas e aponta riscos','Checa cláusulas de LGPD'],acts:['Revisando contrato','Comparando cláusulas'],perfil:[4,[['Contratos',4],['LGPD',4],['Análise de risco',4]],['Modelos de contrato da SoftHouse'],['Parecer jurídico final, que é do advogado responsável']]},
+ {id:'controller',n:'Controller',role:'Indicadores financeiros',room:'financeiro',cls:'B',vale:'Margem, orçamento e DRE por cliente.',resp:['Fecha o DRE mensal','Acompanha orçamento x realizado'],acts:['Fechando DRE','Revisando orçamento'],perfil:[4,[['DRE',5],['Orçamento',4],['Custos',4]],['Modelo de preço e margens'],['Movimentar dinheiro']]},
+ {id:'coach',n:'Coach de Agentes',role:'Treinamento e evolução dos agentes',room:'treino',cls:'A',vale:'Lê suas aprovações e ajustes e sugere skills e níveis novos para cada agente.',resp:['Analisa o desempenho de cada agente','Sugere skills, treinos e promoções'],acts:['Revisando desempenho','Montando trilha de treino'],perfil:[4,[['Avaliação de desempenho',5],['Desenho de skills',4],['Trilhas de treino',4]],['Matriz de níveis N1 a N7','Histórico de decisões do Bruno'],['Promover sem aprovação do Bruno']]},
+];
 
 /* ---------- grid ---------- */
 const G=[];
@@ -199,13 +263,14 @@ for(let y=0;y<H;y++){G.push([]);for(let x=0;x<W;x++)G[y].push({room:null,wall:0,
 const items=[];
 const add=(x,y,kind,o={})=>{items.push({x,y,kind,...o});if(o.block!==false)G[y][x].block=true};
 ROOMS.forEach(R=>{
-  R.x0=2+R.c*11;R.y0=2+R.r*10;R.seats=[];
-  for(let y=R.y0;y<R.y0+8;y++)for(let x=R.x0;x<R.x0+9;x++){
+  R.w=R.w||9;R.h=8;R.x0=2+R.c*11;R.y0=2+R.r*10;R.seats=[];
+  const dx=R.w>9?[5,R.w-6]:[4];
+  for(let y=R.y0;y<R.y0+R.h;y++)for(let x=R.x0;x<R.x0+R.w;x++){
     const t=G[y][x];t.room=R;
-    const edge=x==R.x0||x==R.x0+8||y==R.y0||y==R.y0+7;
+    const edge=x==R.x0||x==R.x0+R.w-1||y==R.y0||y==R.y0+R.h-1;
     if(!edge)continue;
-    if(y==R.y0+7&&x==R.x0+4){t.door=true;continue}
-    const back=y==R.y0||(x==R.x0&&y<R.y0+7);
+    if(y==R.y0+R.h-1&&dx.includes(x-R.x0)){t.door=true;continue}
+    const back=y==R.y0||(x==R.x0&&y<R.y0+R.h-1);
     t.wall=back?2:1;t.block=true;
     items.push({x,y,kind:back?'wall':'glass',R,side:y==R.y0?'n':'w'});
   }
@@ -215,7 +280,7 @@ function seat(R,rx,ry,front=true){const s={x:R.x0+rx,y:R.y0+ry,front};R.seats.pu
 function room(R){
   const f=(rx,ry,k,o)=>add(R.x0+rx,R.y0+ry,k,{R,...o});
   if(R.kind=='work'||R.kind=='eng'||R.kind=='sec'){
-    [[2,1],[6,1],[2,3],[6,3]].forEach(([x,y])=>{seat(R,x,y);f(x,y+1,'desk')});
+    [[2,1],[4,1],[6,1],[2,3],[4,3],[6,3]].forEach(([x,y])=>{seat(R,x,y);f(x,y+1,'desk')});
     f(1,1,'plant');f(7,1,'plant');
     if(R.kind=='eng'){f(7,5,'server');f(7,6,'server');f(1,6,'plant');f(1,5,'bean',{block:false,col:'#2b6cb0'})}
     else if(R.kind=='sec'){f(7,5,'server');f(7,6,'safe');f(1,6,'plant')}
@@ -231,26 +296,36 @@ function room(R){
     f(1,1,'shelf');f(2,1,'shelf');f(7,1,'plant');f(7,4,'sofa');f(7,5,'sofa');f(6,6,'plant');
     D(R,4,0,'art');D(R,6,0,'win');D(R,0,3,'win');D(R,0,5,'win');
   }else if(R.kind=='reuniao'){
+    for(let x=3;x<=16;x++)for(let y=3;y<=4;y++)f(x,y,'mtable');
+    for(let x=3;x<=16;x++){seat(R,x,2,true);seat(R,x,5,false)}
+    seat(R,2,3);seat(R,2,4);seat(R,17,3,false);seat(R,17,4,false);
+    f(1,1,'plant');f(18,1,'plant');f(1,6,'plant');f(18,6,'plant');f(9,6,'credenza');f(10,6,'credenza');
+    [8,9,10,11].forEach(x=>D(R,x,0,'screen'));D(R,3,0,'win');D(R,5,0,'win');D(R,14,0,'win');D(R,16,0,'win');D(R,0,3,'win');D(R,0,4,'win');
+  }else if(R.kind=='squad'){
     for(let x=2;x<=6;x++)for(let y=3;y<=4;y++)f(x,y,'mtable');
     for(let x=2;x<=6;x++){seat(R,x,2,true);seat(R,x,5,false)}
     seat(R,1,3);seat(R,1,4);seat(R,7,3,false);seat(R,7,4,false);
     f(1,1,'plant');f(7,1,'plant');f(1,6,'plant');f(7,6,'plant');
     D(R,3,0,'screen');D(R,4,0,'screen');D(R,5,0,'screen');D(R,0,3,'win');D(R,0,4,'win');
   }else if(R.kind=='descanso'){
-    f(1,1,'bar');f(2,1,'bar');f(3,1,'bar');f(5,1,'fridge');f(6,1,'arcade');f(7,1,'plant');
-    f(1,3,'sofa');f(1,4,'sofa');
-    f(4,3,'pp');f(5,3,'pp');f(4,4,'pp');f(5,4,'pp');
-    f(7,6,'pod');f(1,6,'plant');
-    f(6,5,'bean',{block:false,col:'#ff7a2f'});f(5,6,'bean',{block:false,col:'#1240e0'});f(2,6,'bean',{block:false,col:'#ffd84a'});
-    D(R,4,0,'art');D(R,2,0,'win');D(R,0,3,'win');D(R,0,5,'win');
+    f(1,1,'bar');f(2,1,'bar');f(3,1,'bar');f(4,1,'bar');f(6,1,'fridge');f(7,1,'plant');
+    f(1,3,'sofa');f(1,4,'sofa');f(3,4,'ctable');
+    f(7,3,'pool');f(8,3,'pool');f(7,4,'pool');f(8,4,'pool');
+    f(12,3,'fuse');f(12,4,'fuse');
+    f(18,3,'sofa');f(18,4,'sofa');f(16,4,'ctable');f(17,1,'arcade');f(18,1,'plant');
+    f(18,6,'pod');f(1,6,'plant');f(10,6,'plant');
+    f(4,6,'bean',{block:false,col:'#9aa0a8'});f(14,6,'bean',{block:false,col:'#b9a98f'});f(15,6,'bean',{block:false,col:'#9aa0a8'});
+    D(R,10,0,'art');D(R,3,0,'win');D(R,13,0,'win');D(R,15,0,'win');D(R,0,3,'win');D(R,0,5,'win');
+  }else if(R.kind=='treino'){
+    [2,4,6].forEach(x=>[3,5].forEach(y=>{seat(R,x,y,false);f(x,y-1,'desk')}));
+    f(1,1,'plant');f(7,1,'plant');f(1,6,'shelf');f(7,6,'plant');
+    D(R,3,0,'screen');D(R,4,0,'screen');D(R,5,0,'screen');D(R,0,3,'win');D(R,0,5,'win');
   }
   R.spots=[];
-  for(let y=R.y0+1;y<R.y0+7;y++)for(let x=R.x0+1;x<R.x0+8;x++)if(!G[y][x].block)R.spots.push({x,y});
+  for(let y=R.y0+1;y<R.y0+R.h-1;y++)for(let x=R.x0+1;x<R.x0+R.w-1;x++)if(!G[y][x].block)R.spots.push({x,y});
 }
 ROOMS.forEach(room);
-for(let i=2;i<W-2;i+=4){add(i,0,i%8==2?'tree':'bush');add(i,H-1,'bush')}
-for(let j=4;j<H-2;j+=4){add(0,j,j%8==4?'tree':'bush');add(W-1,j,'bush')}
-add(0,0,'tree');add(W-1,0,'tree');add(0,H-1,'tree');add(W-1,H-1,'bush');
+[[1,1],[W-2,1],[1,H-2],[W-2,H-2],[23,1],[1,21],[W-2,21],[23,H-2]].forEach(([x,y])=>add(x,y,'plant'));
 
 /* ---------- drawing ---------- */
 function poly(c,pts,fill){c.beginPath();c.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)c.lineTo(pts[i][0],pts[i][1]);c.closePath();c.fillStyle=fill;c.fill()}
@@ -267,36 +342,39 @@ function wallFace(c,x,y,side,a,b,z1,z2){
 function decor(c,x,y,side,k,R){
   const f=(a,b,z1,z2,col)=>poly(c,wallFace(c,x,y,side,a,b,z1,z2),col);
   if(k=='win'){f(.15,.85,7,21,'#5b6b75');f(.2,.8,8,20,'#a9d8f2');f(.2,.8,14,20,'#cde9f8');f(.48,.52,8,20,'#5b6b75')}
-  else if(k=='board'){f(.08,.92,8,20,'#9aa3ab');f(.12,.88,9,19,'#ffffff');f(.2,.35,15,18,'#ffd84a');f(.42,.57,15,18,'#7fd1ae');f(.64,.79,12,15,'#ff9aa2');f(.2,.5,11,12,'#1240e0')}
-  else if(k=='kanban'){f(.06,.94,7,21,'#24303a');[['#7fd1ae',.12],['#ffd84a',.40],['#ff9aa2',.68]].forEach(([col,a])=>{f(a,a+.2,16,19,col);f(a,a+.2,11,14,col)})}
-  else if(k=='screen'){f(.02,.98,7,21,'#1b1f24');f(.06,.94,8,20,'#1240e0');f(.12,.5,15,17,'#ffffff');f(.12,.8,11,12,'#8fb1ff')}
-  else if(k=='art'){f(.2,.8,9,19,'#ffffff');f(.25,.5,10,18,R.acc);f(.5,.75,10,14,'#ffd84a');f(.5,.75,14,18,'#1b1f24')}
-  else if(k=='logo'){f(.05,.95,8,20,'#1240e0');f(.2,.4,11,17,'#ffd84a');f(.45,.6,11,17,'#ffffff');f(.65,.8,11,17,'#ff7a2f')}
+  else if(k=='board'){f(.08,.92,8,20,'#9aa3ab');f(.12,.88,9,19,'#ffffff');f(.2,.35,15,18,'#e9d7a8');f(.42,.57,15,18,'#c9dccf');f(.64,.79,12,15,'#e3c9c0');f(.2,.5,11,12,'#3d5a80')}
+  else if(k=='kanban'){f(.06,.94,7,21,'#2b2f36');[['#c9dccf',.12],['#e9d7a8',.40],['#e3c9c0',.68]].forEach(([col,a])=>{f(a,a+.2,16,19,col);f(a,a+.2,11,14,col)})}
+  else if(k=='screen'){f(.02,.98,7,21,'#16191d');f(.06,.94,8,20,'#25313d');f(.12,.5,15,17,'#d7dee6');f(.12,.8,11,12,'#6f8aa6')}
+  else if(k=='art'){f(.2,.8,9,19,'#2b2f36');f(.24,.76,10,18,'#f4f1ea');f(.3,.5,11,16,R.acc);f(.55,.7,13,17,'#c9b48f')}
+  else if(k=='logo'){f(.1,.9,9,19,'#1f2933');[[.25,.45,14,18],[.55,.75,14,18],[.25,.45,10,14],[.55,.75,10,14]].forEach(([a,b,z1,z2])=>f(a,b,z1,z2,'#f4f5f7'))}
 }
 const WH=22,GH=12;
 function drawItem(c,it,t){
   const{x,y}=it;
   switch(it.kind){
-  case'wall':{const R=it.R;box(c,x,y,1,1,0,WH,'#f1ede6',[1.02,.97,.86]);box(c,x,y,1,1,WH,2,R.acc,[1.1,.9,.75]);const k=deco[x+','+y];if(k){const side=y==R.y0?'n':'w';if((side=='n'&&x>R.x0)||(side=='w'&&y>R.y0))decor(c,x,y,side,k,R)}break}
-  case'glass':{c.globalAlpha=.3;box(c,x,y,1,1,0,GH,it.R.acc,[1.2,1,.9]);c.globalAlpha=1;box(c,x,y,1,1,GH,1.5,shade(it.R.acc,.8).replace(/rgb\((\d+),(\d+),(\d+)\)/,(m,r,g,b)=>'#'+[r,g,b].map(v=>(+v).toString(16).padStart(2,'0')).join('')));break}
-  case'desk':box(c,x+.06,y+.12,.88,.76,0,9,'#d2ab80');box(c,x+.22,y+.6,.56,.1,9,9,'#2a2f36');box(c,x+.25,y+.25,.4,.22,9,1,'#e8eaed');box(c,x+.7,y+.25,.14,.14,9,3,R2(it));break
-  case'exec':box(c,x,y+.1,1,.8,0,10,'#6b4a33');if(x==it.R.x0+4){box(c,x+.2,y+.6,.6,.1,10,10,'#1b1f24');box(c,x+.3,y+.2,.3,.25,10,1,'#f4f1ea')}break
-  case'chair':{const b=it.back=='n';box(c,x+.3,y+.32,.4,.4,0,6,'#3a4049');box(c,x+.3,b?y+.22:y+.68,.4,.1,6,9,'#3a4049');break}
-  case'plant':box(c,x+.3,y+.3,.4,.4,0,8,'#d8673b');foliage(c,x+.5,y+.5,14,1,'#3f9b4f');break
+  case'wall':{const R=it.R;box(c,x,y,1,1,0,WH,'#f2f3f5',[1.02,.95,.84]);box(c,x,y,1,1,WH,2.5,'#2a2e34',[1.25,.9,.75]);const k=deco[x+','+y];if(k){const side=y==R.y0?'n':'w';if((side=='n'&&x>R.x0)||(side=='w'&&y>R.y0))decor(c,x,y,side,k,R)}break}
+  case'glass':{c.globalAlpha=.25;box(c,x,y,1,1,0,GH,'#a9bccb',[1.2,1,.9]);c.globalAlpha=1;box(c,x,y,1,1,GH,2,'#2a2e34',[1.25,.9,.75]);break}
+  case'desk':{const n=it.R.kind=='treino';box(c,x+.06,y+.12,.88,.76,0,9,'#3b4048',[1.25,.9,.75]);if(n){box(c,x+.25,y+.3,.5,.3,9,1,'#d8dce1')}else{box(c,x+.22,y+.6,.56,.08,9,10,'#16191d');poly(c,[P(x+.25,y+.6,11),P(x+.75,y+.6,11),P(x+.75,y+.6,18),P(x+.25,y+.6,18)],'#5f7c99');box(c,x+.25,y+.25,.4,.2,9,1,'#d8dce1')}break}
+  case'exec':box(c,x,y+.1,1,.8,0,10,'#4a3a2e');if(x==it.R.x0+4){box(c,x+.2,y+.6,.6,.1,10,10,'#1b1f24');box(c,x+.3,y+.2,.3,.25,10,1,'#f4f1ea')}break
+  case'chair':{const b=it.back=='n';box(c,x+.3,y+.32,.4,.4,0,6,'#23272d',[1.35,.95,.8]);box(c,x+.3,b?y+.22:y+.68,.4,.1,6,9,'#23272d',[1.35,.95,.8]);break}
+  case'plant':box(c,x+.32,y+.32,.36,.36,0,9,'#e9e9e6');foliage(c,x+.5,y+.5,15,.85,'#4f7d57');break
   case'tree':box(c,x+.4,y+.4,.2,.2,0,14,'#7a5232');foliage(c,x+.5,y+.5,22,1.7,'#2f8a45');break
   case'bush':foliage(c,x+.5,y+.5,4,1.1,'#4aa45a');break
-  case'shelf':box(c,x+.1,y+.15,.8,.7,0,26,'#8a5a3b');['#e4572e','#1240e0','#ffd84a','#14897c'].forEach((col,i)=>box(c,x+.15,y+.2+i*.15,.7,.12,8+(i%2)*9,7,col));break
+  case'shelf':box(c,x+.1,y+.15,.8,.7,0,26,'#2f343b');['#9a6240','#3d5a80','#b9a27a','#2f6f68'].forEach((col,i)=>box(c,x+.15,y+.2+i*.15,.7,.12,8+(i%2)*9,7,col));break
   case'server':box(c,x+.1,y+.12,.8,.76,0,28,'#2b313b');for(let i=0;i<4;i++){const on=Math.floor(t*2+i+x)%3!=0;poly(c,[P(x+.2+i*.15,y+.88,20),P(x+.28+i*.15,y+.88,20),P(x+.28+i*.15,y+.88,22),P(x+.2+i*.15,y+.88,22)],on?'#57e389':'#245c3a')}break
   case'safe':box(c,x+.15,y+.15,.7,.7,0,14,'#59626e');blob(c,x+.5,y+.85,7,2.5,2.5,'#c9ced6');break
-  case'counter':box(c,x,y+.15,1,.7,0,13,it.R.acc);box(c,x,y+.1,1,.8,13,2,'#f4f1ea');break
-  case'sofa':{const col=it.R.kind=='direcao'?'#2f4858':it.R.kind=='descanso'?'#ff7a2f':'#14897c';const east=(x-it.R.x0)>4;box(c,x+.1,y,.8,1,0,6,col);box(c,east?x+.7:x+.08,y,.22,1,6,7,shade(col,.85).replace(/.*/,col));break}
+  case'counter':box(c,x,y+.15,1,.7,0,13,'#2b2f36');box(c,x,y+.1,1,.8,13,2,'#f4f1ea');break
+  case'sofa':{const col=it.R.kind=='descanso'?'#6b6157':'#3b4048';const east=(x-it.R.x0)>4;box(c,x+.1,y,.8,1,0,6,col);box(c,east?x+.7:x+.08,y,.22,1,6,7,shade(col,.85).replace(/.*/,col));break}
   case'mtable':box(c,x,y,1,1,0,10,'#f4f1ea',[1.05,.86,.72]);break
   case'bar':box(c,x,y+.1,1,.8,0,12,'#5b3b2a');box(c,x,y+.05,1,.9,12,2,'#e8e1d5');if(x==it.R.x0+1){box(c,x+.25,y+.3,.4,.4,14,9,'#c0c4c9');box(c,x+.35,y+.62,.2,.1,16,3,'#1b1f24')}if(x==it.R.x0+3){blob(c,x+.4,y+.5,16,2.5,2,'#ffffff');blob(c,x+.65,y+.4,16,2.5,2,'#e4572e')}break
   case'fridge':box(c,x+.12,y+.15,.76,.7,0,28,'#e9edf1');poly(c,[P(x+.3,y+.85,12),P(x+.32,y+.85,12),P(x+.32,y+.85,22),P(x+.3,y+.85,22)],'#8a949e');break
-  case'arcade':box(c,x+.15,y+.2,.7,.6,0,26,'#6b4fbb');poly(c,[P(x+.25,y+.8,15),P(x+.75,y+.8,15),P(x+.75,y+.8,23),P(x+.25,y+.8,23)],Math.floor(t*3)%2?'#57e389':'#8fb1ff');break
-  case'pp':box(c,x+.02,y+.02,.96,.96,0,8,'#1f7a99');if(x==it.R.x0+4)box(c,x+.94,y,.06,1,8,3,'#ffffff');break
+  case'arcade':box(c,x+.15,y+.2,.7,.6,0,26,'#23272d');poly(c,[P(x+.25,y+.8,15),P(x+.75,y+.8,15),P(x+.75,y+.8,23),P(x+.25,y+.8,23)],Math.floor(t*2)%2?'#6f8aa6':'#8aa3bb');break
+  case'pool':{const ex=x==it.R.x0+7,ey=y==it.R.y0+3;box(c,x,y,1,1,0,8,'#4a3426');box(c,x+(ex?.12:0),y+(ey?.12:0),ex?.88:.88,ey?.88:.88,8,1,'#2f6b4f',[1,.9,.8]);if(!ex&&!ey)blob(c,x+.2,y+.3,10,2,1.4,'#f4f1ea');break}
+  case'fuse':box(c,x+.15,y,.7,1,0,10,'#3b4048');box(c,x+.2,y+.05,.6,.9,10,1,'#2f6b4f');box(c,x,y+.45,1,.06,11,1,'#c9ccd1');break
+  case'ctable':box(c,x+.2,y+.2,.6,.6,0,6,'#c9b48f');break
+  case'credenza':box(c,x,y+.25,1,.6,0,9,'#3b4048');box(c,x+.3,y+.4,.4,.3,9,4,'#e9e9e6');break
   case'pod':box(c,x+.08,y+.08,.84,.84,0,16,'#f6f7f9');poly(c,[P(x+.25,y+.92,3),P(x+.75,y+.92,3),P(x+.75,y+.92,12),P(x+.25,y+.92,12)],'#2a2f36');break
-  case'bean':blob(c,x+.5,y+.5,3,9,5,shade(it.col,.8));blob(c,x+.5,y+.45,5,7,4,it.col);break
+  case'bean':blob(c,x+.5,y+.5,3,8,4.5,shade(it.col,.78));blob(c,x+.5,y+.45,5,6.5,3.6,it.col);break
   }
 }
 const R2=it=>it.R?it.R.acc:'#888';
@@ -307,31 +385,46 @@ const minX=-H*16-8,minY=-60,fw=(W+H)*16+16,fh=(W+H)*8+90;
 const floor=document.createElement('canvas');floor.width=fw*2;floor.height=fh*2;
 {
   const c=floor.getContext('2d');c.scale(2,2);c.translate(-minX,-minY);
-  box(c,0,0,W,H,-18,18,'#8f8476',[1,.92,.74]);
+  box(c,0,0,W,H,-14,14,'#c3c7cd',[1,.9,.78]);
   for(let y=0;y<H;y++)for(let x=0;x<W;x++){
     const t=G[y][x];let col;
-    if(t.garden)col=(x+y)%2?'#7cc16b':'#74b864';
+    if(t.garden)col='#e3e5e8';
     else if(t.room&&!t.wall){const R=t.room;col=R.floor;
-      if(R.kind=='direcao')col=shade(R.floor,(x%2)?1:.94);
-      else if(R.kind=='reuniao'||R.kind=='descanso')col=shade(R.floor,(x+y)%2?1:.96);
-      else col=shade(R.floor,(x+y)%2?1:.95);
-      if(t.door)col='#b9b2a7'}
-    else col=(x+y)%2?'#d9d4cc':'#d1cbc2';
+      if(R.kind=='direcao')col=shade('#c9b597',(x%2)?1:.95);
+      else col=shade(R.floor,(x+y)%2?1:.955);
+      if(t.door)col='#d5d8dc'}
+    else col=(x+y)%2?'#e9ebee':'#e4e6e9';
     if(typeof col=='string'&&col[0]=='#')col=shade(col,1);
     const pts=[P(x,y,0),P(x+1,y,0),P(x+1,y+1,0),P(x,y+1,0)];
     poly(c,pts,col);c.strokeStyle=col;c.lineWidth=.6;c.stroke();
   }
   ROOMS.filter(R=>R.kind=='reuniao'||R.kind=='descanso'||R.kind=='recepcao').forEach(R=>{
-    const[x,y,w,d]=R.kind=='reuniao'?[R.x0+1.5,R.y0+1.6,6,4.8]:R.kind=='descanso'?[R.x0+3.4,R.y0+2.4,3.2,3.2]:[R.x0+2.5,R.y0+4.4,4,2.2];
-    poly(c,[P(x,y,0),P(x+w,y,0),P(x+w,y+d,0),P(x,y+d,0)],R.kind=='descanso'?'#f4f1ea':shade(R.acc,R.kind=='reuniao'?1.55:1.6));
+    const[x,y,w,d]=R.kind=='reuniao'?[R.x0+1.6,R.y0+1.6,16.8,4.8]:R.kind=='descanso'?[R.x0+5.6,R.y0+2.2,8.8,3.6]:[R.x0+2.5,R.y0+4.4,4,2.2];
+    poly(c,[P(x,y,0),P(x+w,y,0),P(x+w,y+d,0),P(x,y+d,0)],R.kind=='descanso'?'#ddd3c4':R.kind=='reuniao'?'#dfe2e6':'#e2d9cb');
   });
 }
 
 /* ---------- agents ---------- */
-const agents=TEAM.map((a,i)=>({...a,st:a.st||'ativo',nv:PERFIL[a.id][0],sk:PERFIL[a.id][1],sabe:PERFIL[a.id][2],nao:PERFIL[a.id][3],working:null,skin:SK[i%SK.length],hair:HR[(i*3)%HR.length],shirt:a.shirt||shade(RM[a.room].acc,1).replace(/rgb\((\d+),(\d+),(\d+)\)/,(m,r,g,b)=>'#'+[r,g,b].map(v=>(+v).toString(16).padStart(2,'0')).join('')),x:0,y:0,path:[],fx:1,front:true,sitting:true,moving:false,timer:rnd(3,14),ph:Math.random()*6,where:'home',now:'',say:'',sayT:0}));
-const byRoom={};agents.forEach(a=>{(byRoom[a.room]=byRoom[a.room]||[]).push(a)});
-Object.entries(byRoom).forEach(([rid,list])=>list.forEach((a,i)=>{const s=RM[rid].seats[i];a.home=s;a.x=s.x;a.y=s.y;a.front=s.front;a.now=a.acts[0]}));
-
+const toHex=v=>String(v).replace(/rgb\((\d+),(\d+),(\d+)\)/,(m,r,g,b)=>'#'+[r,g,b].map(v=>(+v).toString(16).padStart(2,'0')).join(''));
+const corSala=room=>toHex(shade(RM[room].acc,1.08));
+function mkAgent(a,i){const p=a.perfil||PERFIL[a.id]||[1,[],[],[]];
+  return {...a,st:a.st||'ativo',nv:a.nv||p[0],sk:a.sk||p[1],sabe:a.sabe||p[2],nao:a.nao||p[3],resp:a.resp||[],acts:a.acts&&a.acts.length?a.acts:['Trabalhando na estação'],cls:a.st=='humano'?undefined:(a.cls||'A'),
+   working:null,skin:a.skin||SK[i%SK.length],hair:a.hair||HR[(i*3)%HR.length],shirt:a.shirt||corSala(a.room),x:0,y:0,path:[],fx:1,front:true,sitting:true,moving:false,timer:rnd(3,14),ph:Math.random()*6,where:'home',now:'',say:'',sayT:0,sit:a.sit||'trabalhando'}}
+const agents=TEAM.map(mkAgent);
+let byRoom={};
+function assentos(){byRoom={};agents.forEach(a=>(byRoom[a.room]=byRoom[a.room]||[]).push(a));
+  Object.entries(byRoom).forEach(([rid,list])=>{const R=RM[rid];list.forEach((a,i)=>{const s=R.seats[i];a.home=s||{...R.spots[(i*5)%R.spots.length],front:true};a.semLugar=!s})})}
+assentos();agents.forEach(a=>{a.x=a.home.x;a.y=a.home.y;a.front=a.home.front;a.now=a.acts[0]});
+const SIT={trabalhando:'Trabalhando',descanso:'Descanso',reuniao:'Reunião',offline:'Offline'};
+const DIAS=['D','S','T','Q','Q','S','S'];
+function foraDoHorario(a){if(a.st=='humano')return false;const d=new Date();if(a.dias&&a.dias.length&&!a.dias.includes(d.getDay()))return true;
+  if(a.hIni&&a.hFim){const m=d.getHours()*60+d.getMinutes(),[h1,m1]=a.hIni.split(':').map(Number),[h2,m2]=a.hFim.split(':').map(Number);if(m<h1*60+m1||m>=h2*60+m2)return true}return false}
+function aplicarSit(a){
+  if(a.sit=='offline'){a.path=[];return}
+  if(a.sit=='descanso'){a.where='out';go(a,pick(RM.descanso.spots),false,'Em descanso')}
+  else if(a.sit=='reuniao'){const R=RM.squad,ocup=agents.filter(q=>q!=a&&q.sit=='reuniao').length;go(a,R.seats[ocup%R.seats.length],true,'Em reunião')}
+  else{a.where='home';go(a,a.home,true,pick(a.acts))}
+}
 function free(x,y){return x>=0&&y>=0&&x<W&&y<H&&!G[y][x].block&&!G[y][x].garden}
 function bfs(sx,sy,tx,ty){
   if(!free(tx,ty))return null;const s=sy*W+sx,e=ty*W+tx,prev=new Int32Array(W*H).fill(-1);prev[s]=s;const q=[s];
@@ -346,13 +439,16 @@ function go(a,s,seat=false,now){
 let mode='livre';
 function setMode(m){
   mode=m;['b-reuniao','b-cafe','b-trabalho'].forEach(id=>$(id).classList.toggle('on',id=={reuniao:'b-reuniao',cafe:'b-cafe',livre:'b-trabalho'}[m]));
-  if(m=='reuniao'){const R=RM.reuniao,ex=R.spots.filter(s=>!R.seats.some(q=>q.x==s.x&&q.y==s.y));agents.forEach((a,i)=>{if(i<R.seats.length)go(a,R.seats[i],true,'Na reunião geral');else go(a,pick(ex),false,'Na reunião geral, em pé')})}
-  else if(m=='cafe'){const R=RM.descanso;const sp=[...R.spots].sort(()=>Math.random()-.5);agents.forEach((a,i)=>go(a,sp[i%sp.length],false,'Pausa para o café'))}
-  else agents.forEach(a=>{a.where='home';a.timer=rnd(4,12);go(a,a.home,true,pick(a.acts))});
+  if(m=='reuniao'){const R=RM.reuniao,ex=R.spots.filter(s=>!R.seats.some(q=>q.x==s.x&&q.y==s.y));agents.filter(a=>a.sit!='offline').forEach((a,i)=>{if(i<R.seats.length)go(a,R.seats[i],true,'Na reunião geral');else go(a,pick(ex),false,'Na reunião geral, em pé')})}
+  else if(m=='cafe'){const R=RM.descanso;const sp=[...R.spots].sort(()=>Math.random()-.5);agents.filter(a=>a.sit!='offline').forEach((a,i)=>go(a,sp[i%sp.length],false,'Pausa para o café'))}
+  else agents.forEach(a=>{a.timer=rnd(4,12);aplicarSit(a)});
 }
 function think(a){
   if(a.working){a.timer=3;return}
-  if(mode!='livre'||reduce)return;
+  if(mode!='livre'||a.sit!='trabalhando')return;
+  if(foraDoHorario(a)){a.timer=30;if(a.where!='fora'){a.where='fora';go(a,pick(RM.descanso.spots),false,'Fora do horário de trabalho')}return}
+  if(a.where=='fora'){a.where='out'}
+  if(reduce)return;
   if(a.where=='home'){
     const r=Math.random();
     if(r<.2){a.where='out';a.timer=rnd(8,14);go(a,pick(RM.descanso.spots),false,'Pausa para o café')}
@@ -371,25 +467,27 @@ function step(a,dt){
   if(a.sayT>0)a.sayT-=dt;
 }
 function drawAgent(c,a,X,Y,t,sel){
-  const mv=a.moving,ph=t*11+a.ph,sw=mv?Math.round(Math.sin(ph)*2):0,bob=mv&&Math.sin(ph*2)>0?1:0,sit=a.sitting&&!mv,fx=a.fx,fr=a.front;
-  c.fillStyle='rgba(0,0,0,.22)';c.beginPath();c.ellipse(X,Y-1,8,3.5,0,0,7);c.fill();
-  if(sel){c.strokeStyle='#ffd84a';c.lineWidth=2;c.beginPath();c.ellipse(X,Y-1,11,5,0,0,7);c.stroke()}
-  const L=[],R=(x,y,w,h,col)=>L.push([x,y,w,h,col]);
-  const pants=shade(a.shirt,.42),shoe='#24272b',sk=a.skin;
-  if(sit){R(X-4,Y-7,3,4,pants);R(X+1,Y-7,3,4,pants);R(X-4,Y-4,3,2,shoe);R(X+1,Y-4,3,2,shoe)}
-  else{R(X-4,Y-9,3,6+sw,pants);R(X+1,Y-9,3,6-sw,pants);R(X-4,Y-3+sw,3,2,shoe);R(X+1,Y-3-sw,3,2,shoe)}
+  const mv=a.moving,ph=t*11+a.ph,sw=mv?Math.sin(ph)*2:0,bob=mv&&Math.sin(ph*2)>0?1:0,sit=a.sitting&&!mv,fx=a.fx,fr=a.front;
+  c.fillStyle='rgba(0,0,0,.16)';c.beginPath();c.ellipse(X,Y-1,7,3,0,0,7);c.fill();
+  if(sel){c.strokeStyle='#c98a12';c.lineWidth=2;c.beginPath();c.ellipse(X,Y-1,10,4.5,0,0,7);c.stroke()}
+  const rr=(x,y,w,h,r,col)=>{c.fillStyle=col;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()};
+  const pants='#2b2f36',shoe='#16191d',sk=a.skin;
+  if(sit){rr(X-4,Y-7,3.4,5,1.2,pants);rr(X+.6,Y-7,3.4,5,1.2,pants);rr(X-4.2,Y-3,3.8,2,1,shoe);rr(X+.4,Y-3,3.8,2,1,shoe)}
+  else{rr(X-3.8,Y-10,3.2,8+sw,1.2,pants);rr(X+.6,Y-10,3.2,8-sw,1.2,pants);rr(X-4,Y-3+sw,3.6,2,1,shoe);rr(X+.4,Y-3-sw,3.6,2,1,shoe)}
   const by=(sit?Y-16:Y-19)-bob;
-  R(X-5,by,10,10,a.shirt);R(X+2,by,3,10,shade(a.shirt,.82));
-  if(a.acc=='tie'&&fr){R(X-1,by,2,2,'#ffffff');R(X-1,by+2,2,6,'#c0392b')}
-  R(X-7,by+1,2,7,shade(a.shirt,.9));R(X+5,by+1,2,7,shade(a.shirt,.72));R(X-7,by+8,2,2,sk);R(X+5,by+8,2,2,sk);
-  const hy=by-9;R(X-4,hy,8,9,sk);
-  if(fr){R(X-4,hy-1,8,3,a.hair);R(fx>0?X-4:X+2,hy+1,2,3,a.hair);R(X-2+fx,hy+4,1,2,'#1d1d1d');R(X+1+fx,hy+4,1,2,'#1d1d1d');R(X-1+fx,hy+7,2,1,shade(sk,.7));
-    if(a.acc=='glasses')R(X-3+fx,hy+3,6,1,'#1d1d1d')}
-  else R(X-4,hy-1,8,8,a.hair);
-  if(a.acc=='headset'){R(X-5,hy+2,1,4,'#22262b');R(X+4,hy+2,1,4,'#22262b');R(X-4,hy-2,8,1,'#22262b')}
-  c.fillStyle='rgba(20,20,24,.6)';L.forEach(([x,y,w,h])=>c.fillRect(x-1,y-1,w+2,h+2));
-  L.forEach(([x,y,w,h,col])=>{c.fillStyle=col;c.fillRect(x,y,w,h)});
-  if(a.st!='planejado'){c.fillStyle=a.st=='ativo'?'#22c55e':'#ffd84a';c.fillRect(X-2,hy-8,4,4);c.fillStyle='rgba(0,0,0,.5)';c.fillRect(X-2,hy-4,4,1)}
+  rr(X-5,by,10,11,3,a.shirt);rr(X+1.5,by+1,3.5,9.5,2.5,shade(a.shirt,.84));
+  if(fr){rr(X-1.5,by,3,2.2,1,'#f4f5f7');if(a.acc=='tie')rr(X-.8,by+1.6,1.6,6,.8,'#7a2e2e')}
+  rr(X-6.6,by+1.2,2.4,7.5,1.2,shade(a.shirt,.92));rr(X+4.2,by+1.2,2.4,7.5,1.2,shade(a.shirt,.76));
+  c.fillStyle=sk;c.beginPath();c.arc(X-5.4,by+9.4,1.3,0,7);c.arc(X+5.4,by+9.4,1.3,0,7);c.fill();
+  const hy=by-5;
+  rr(X-1.2,by-2,2.4,3,1,shade(sk,.9));
+  c.fillStyle=sk;c.beginPath();c.ellipse(X,hy,4.4,4.8,0,0,7);c.fill();
+  c.fillStyle=a.hair;c.beginPath();
+  if(fr){c.ellipse(X,hy-2.2,4.6,3,0,Math.PI,0);c.fill();c.fillStyle='#1d1d1d';c.fillRect(X-2+fx*.6,hy,1,1.4);c.fillRect(X+1+fx*.6,hy,1,1.4);
+    if(a.acc=='glasses'){c.strokeStyle='#1d1d1d';c.lineWidth=.7;c.strokeRect(X-2.8+fx*.6,hy-.4,2.2,1.8);c.strokeRect(X+.4+fx*.6,hy-.4,2.2,1.8)}}
+  else{c.ellipse(X,hy-.4,4.6,4.8,0,0,7);c.fill()}
+  if(a.acc=='headset'){c.strokeStyle='#22262b';c.lineWidth=1.2;c.beginPath();c.arc(X,hy-.5,5,Math.PI*1.05,Math.PI*1.95);c.stroke();rr(X-5.6,hy-.5,1.6,3,.8,'#22262b');rr(X+4,hy-.5,1.6,3,.8,'#22262b')}
+  if(a.st!='planejado'){c.fillStyle=a.st=='ativo'?'#22a06b':'#c98a12';c.beginPath();c.arc(X,hy-9,2,0,7);c.fill()}
 }
 
 /* ---------- camera & render ---------- */
@@ -401,23 +499,23 @@ const ro=new ResizeObserver(()=>{const r=$('wrap').getBoundingClientRect(),first
 ro.observe($('wrap'));
 function zoomAt(f,px,py){const nz=Math.max(.3,Math.min(4,z*f));ox=px-(px-ox)/z*nz;oy=py-(py-oy)/z*nz;z=nz;goal=null}
 
-function roomSign(R){const[x,y]=P(R.x0+4.5,R.y0+.5,WH+14);return[x*z+ox,y*z+oy]}
+function roomSign(R){const[x,y]=P(R.x0+R.w/2,R.y0+.5,WH+12);return[x*z+ox,y*z+oy]}
 function render(t){
-  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#203038';ctx.fillRect(0,0,cw,ch);
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#e8eaed';ctx.fillRect(0,0,cw,ch);
   ctx.setTransform(z*dpr,0,0,z*dpr,ox*dpr,oy*dpr);ctx.imageSmoothingEnabled=z<1.5;
   ctx.drawImage(floor,minX,minY,fw,fh);
-  if(selRoom){const R=selRoom;ctx.strokeStyle='#ffd84a';ctx.lineWidth=2/z;ctx.beginPath();[P(R.x0,R.y0,0),P(R.x0+9,R.y0,0),P(R.x0+9,R.y0+8,0),P(R.x0,R.y0+8,0)].forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.closePath();ctx.stroke()}
-  const list=items.slice();agents.forEach(a=>{a.key=a.x+a.y+1+.01;list.push(a)});
+  if(selRoom){const R=selRoom;ctx.strokeStyle='#c98a12';ctx.lineWidth=2/z;ctx.beginPath();[P(R.x0,R.y0,0),P(R.x0+R.w,R.y0,0),P(R.x0+R.w,R.y0+R.h,0),P(R.x0,R.y0+R.h,0)].forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.closePath();ctx.stroke()}
+  const list=items.slice();agents.forEach(a=>{if(a.sit=='offline')return;a.key=a.x+a.y+1+.01;list.push(a)});
   list.sort((p,q)=>p.key-q.key);
-  ctx.imageSmoothingEnabled=false;
+  ctx.imageSmoothingEnabled=true;
   for(const it of list){if(it.kind)drawItem(ctx,it,t);else{const[sx,sy]=iso(it.x+.5,it.y+.5);drawAgent(ctx,it,Math.round(sx),Math.round(sy),t,it==sel)}}
   ctx.setTransform(dpr,0,0,dpr,0,0);
   ctx.textBaseline='middle';
-  ROOMS.forEach(R=>{const[x,y]=roomSign(R);ctx.font='600 13px "Pixelify Sans",Inter,sans-serif';const w=ctx.measureText(R.name).width+16;ctx.fillStyle=R.acc;ctx.beginPath();ctx.roundRect(x-w/2,y-11,w,22,6);ctx.fill();ctx.fillStyle='#fff';ctx.textAlign='center';ctx.fillText(R.name,x,y+1)});
-  agents.forEach(a=>{
+  if(z>.45)ROOMS.forEach(R=>{const[x,y]=roomSign(R);const nm=R.name.toUpperCase();ctx.font='600 12px "Barlow Condensed",Inter,sans-serif';ctx.letterSpacing='1.5px';const w=ctx.measureText(nm).width+26;ctx.fillStyle='rgba(255,255,255,.95)';ctx.strokeStyle='#d7dade';ctx.lineWidth=1;ctx.beginPath();ctx.roundRect(x-w/2,y-11,w,22,6);ctx.fill();ctx.stroke();ctx.fillStyle=R.acc;ctx.beginPath();ctx.roundRect(x-w/2+8,y-4,7,7,2);ctx.fill();ctx.fillStyle='#2b3138';ctx.textAlign='left';ctx.fillText(nm,x-w/2+19,y+1);ctx.letterSpacing='0px'});
+  agents.forEach(a=>{if(a.sit=='offline')return;
     const show=a==sel||a==hover,wk=a.working&&byId[a.working],txt=wk?'Trabalhando: '+wk.comando:a==sel?a.now:a.sayT>0?a.say:'';
-    const[sx,sy]=iso(a.x+.5,a.y+.5),X=sx*z+ox,Y=(sy-(a.sitting?30:33))*z+oy;
-    if(wait.has(a.id)){const[bx,byy]=[sx*z+ox+10,(sy-(a.sitting?34:37))*z+oy];ctx.fillStyle='#ffd84a';ctx.strokeStyle='#14171a';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(bx,byy,9,0,7);ctx.fill();ctx.stroke();ctx.fillStyle='#14171a';ctx.font='700 13px Inter,sans-serif';ctx.textAlign='center';ctx.fillText('!',bx,byy+1)}
+    const[sx,sy]=iso(a.x+.5,a.y+.5),X=sx*z+ox,Y=(sy-(a.sitting?28:31))*z+oy;
+    if(wait.has(a.id)){const[bx,byy]=[sx*z+ox+10,(sy-(a.sitting?34:37))*z+oy];ctx.fillStyle='#f2b631';ctx.strokeStyle='#14171a';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(bx,byy,9,0,7);ctx.fill();ctx.stroke();ctx.fillStyle='#14171a';ctx.font='700 13px Inter,sans-serif';ctx.textAlign='center';ctx.fillText('!',bx,byy+1)}
     if(show){ctx.font='600 13px Inter,sans-serif';const w=ctx.measureText(a.n).width+12;ctx.fillStyle='rgba(20,23,26,.85)';ctx.beginPath();ctx.roundRect(X-w/2,Y-10,w,20,6);ctx.fill();ctx.fillStyle='#fff';ctx.textAlign='center';ctx.fillText(a.n,X,Y)}
     if(txt){ctx.font='13px Inter,sans-serif';const w=Math.min(220,ctx.measureText(txt).width+16),by=Y-(show?36:16);ctx.fillStyle='#fff';ctx.strokeStyle='#14171a';ctx.lineWidth=1.5;ctx.beginPath();ctx.roundRect(X-w/2,by-11,w,22,8);ctx.moveTo(X-4,by+11);ctx.lineTo(X,by+16);ctx.lineTo(X+4,by+11);ctx.fill();ctx.stroke();ctx.fillStyle='#14171a';ctx.textAlign='center';ctx.fillText(txt,X,by+1,w-12)}
   });
@@ -435,7 +533,7 @@ function frame(now){
 
 /* ---------- input ---------- */
 function toWorld(px,py){return[(px-ox)/z,(py-oy)/z]}
-function agentAt(px,py){const[wx,wy]=toWorld(px,py);let best=null;for(const a of agents){const[sx,sy]=iso(a.x+.5,a.y+.5);if(wx>sx-8&&wx<sx+8&&wy>sy-32&&wy<sy+3&&(!best||a.key>best.key))best=a}return best}
+function agentAt(px,py){const[wx,wy]=toWorld(px,py);let best=null;for(const a of agents){if(a.sit=='offline')continue;const[sx,sy]=iso(a.x+.5,a.y+.5);if(wx>sx-8&&wx<sx+8&&wy>sy-32&&wy<sy+3&&(!best||a.key>best.key))best=a}return best}
 function roomAt(px,py){const[wx,wy]=toWorld(px,py);const x=Math.floor((wx/16+wy/8)/2),y=Math.floor((wy/8-wx/16)/2);return x>=0&&y>=0&&x<W&&y<H?G[y][x].room:null}
 let down=null;
 cv.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY,ox,oy,moved:false};cv.setPointerCapture(e.pointerId)});
@@ -484,7 +582,9 @@ function prompt(a,t){
 Função: ${a.role}. Sala: ${RM[a.room].name}. Nível de carreira: N${a.nv} (${NIVEL[a.nv]}).
 Classe de autonomia: ${a.cls} (${CLS[a.cls]}).
 Responsabilidades: ${a.resp.join('; ')}.
-Skills: ${a.sk.map(s=>s[0]).join(', ')}.
+${a.sk.length?'Skills: '+a.sk.map(s=>s[0]).join(', ')+'.':''}
+${a.skill?'Descrição completa da sua função, escrita pelo Bruno:\n+a.skill+':''}
+${a.sistema?'Projeto ou sistema ao qual você está ligado: '+a.sistema:''}
 Você conhece: ${a.sabe.join('; ')}.
 Fora do seu escopo: ${a.nao.join('; ')}.
 Equipe, para encaminhar o que não for seu: ${agents.filter(x=>x!==a).map(x=>x.n+' ('+x.role+')').join('; ')}.
@@ -527,7 +627,6 @@ async function executar(id){
 
 /* ---------- painel lateral ---------- */
 const side=$('side');
-const stLabel={ativo:'Ativo',humano:'Humano'};
 let view='equipe',aba='comando',ajusteId=null,formModo='ajuste',draft='';
 const quando=ms=>{const d=new Date(ms);return d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})+' '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})};
 function cartao(t,comNome){
@@ -645,12 +744,36 @@ $('apr').addEventListener('click',async e=>{const b=e.target.closest('button');i
     marcadas.clear();aprRender()}
   else acao(b)});
 
+let painel='equipe',filtroT='todos',editSala=null;
+function onde(a){const t=G[Math.round(a.y)]?.[Math.round(a.x)];return t&&t.room}
+function sitAgora(a){if(a.sit=='offline')return'offline';const R=onde(a);if(!R)return a.sit;if(R.id=='descanso')return'descanso';if(R.id=='reuniao'||R.id=='squad')return'reuniao';return'trabalhando'}
+function avatar(a,w=28,h=32){const m=mini(a);m.style.width=w+'px';m.style.height=h+'px';return m.outerHTML?m:m}
+function pessoa(a){return `<button class="pess" data-agent="${a.id}"><canvas data-av="${a.id}" width="32" height="36"></canvas><span>${esc(a.n)}<small>${esc(a.role)}</small></span><span class="sit s-${sitAgora(a)}" data-sit="${a.id}">${SIT[sitAgora(a)]}</span></button>`}
+function pintarAvatares(){side.querySelectorAll('canvas[data-av]').forEach(cv=>{const a=agById(cv.dataset.av);if(!a)return;const c=cv.getContext('2d');c.clearRect(0,0,32,36);drawAgent(c,{...a,moving:false,sitting:false,front:true,fx:1},16,33,0,false)})}
 function overview(){
   view='equipe';sel=null;selRoom=null;follow=null;ajusteId=null;
-  side.innerHTML=`<h2>A equipe</h2><p>Clique em um agente para ver a ficha dele e dar um comando. O que for de classe B, D ou E volta para você aprovar.</p>
-  <div class="stats"><div><b>${agents.filter(a=>a.st=='ativo').length}</b><span>agentes</span></div><div><b id="k-apr">${tasks.filter(t=>t.status=='aguardando').length}</b><span>para aprovar</span></div><div><b id="k-ok">${tasks.filter(t=>t.status=='concluida').length}</b><span>concluídas</span></div></div>
-  <h3>Salas</h3><div class="list">${ROOMS.map(R=>`<button data-room="${R.id}"><i style="background:${R.acc}"></i>${esc(R.name)}<em>${(byRoom[R.id]||[]).length||''}</em></button>`).join('')}</div>
-  <p class="note">Quando não estão trabalhando numa tarefa sua, os balões mostram atividades de exemplo.</p>`;
+  const tabs=`<nav class="ptabs">${['equipe','contratar','salas'].map(k=>`<button data-painel="${k}" class="${painel==k?'on':''}">${{equipe:'Equipe',contratar:'Contratar',salas:'Salas'}[k]}</button>`).join('')}</nav>`;
+  let h='';
+  if(painel=='equipe'){
+    h=`<div class="cap">A equipe</div><p>Clique em alguém para ver a ficha e dar um comando. O que for de classe B, D ou E volta para você aprovar.</p>
+    <div class="stats"><div><b>${agents.filter(a=>a.st=='ativo').length}</b><span>agentes</span></div><div><b id="k-apr">${tasks.filter(t=>t.status=='aguardando').length}</b><span>para aprovar</span></div><div><b id="k-ok">${tasks.filter(t=>t.status=='concluida').length}</b><span>concluídas</span></div></div>
+    ${ROOMS.filter(R=>byRoom[R.id]?.length).map(R=>`<div class="grp"><i style="background:${R.acc}"></i>${esc(R.name)} · ${byRoom[R.id].length}</div>${byRoom[R.id].map(pessoa).join('')}`).join('')}`;
+  }else if(painel=='contratar'){
+    const ids=new Set(agents.map(a=>a.id)),ex=Object.values(equipeDocs).filter(d=>d.demitido);
+    let lista=TALENTOS.filter(t=>!ids.has(t.id)&&!equipeDocs[t.id]?.demitido);
+    h=`<div class="cap">Banco de talentos</div><p>Agentes prontos para contratar, agrupados por setor. Ao contratar, ele entra pela recepção e vai andando até a mesa do setor.</p>
+    <div class="chips"><button data-ft="todos" class="${filtroT=='todos'?'on':''}">todos</button><button data-ft="ex" class="${filtroT=='ex'?'on':''}">ex-colaboradores${ex.length?' · '+ex.length:''}</button><button data-novo="1">+ Cadastrar agente</button></div>`;
+    if(filtroT=='ex')h+=ex.length?ex.map(d=>{const b=TEAM.find(t=>t.id==d.id)||TALENTOS.find(t=>t.id==d.id)||d;return `<div class="card"><h4><i style="background:${RM[d.room||b.room]?.acc||'#888'}"></i>${esc(d.n||b.n)}</h4><p>${esc(d.role||b.role)}</p><div class="row"><button class="go" data-recontratar="${d.id}">Recontratar</button></div></div>`}).join(''):'<p class="note">Ninguém foi desligado ainda.</p>';
+    else h+=ROOMS.filter(R=>lista.some(t=>t.room==R.id)).map(R=>{const livres=R.seats.length-(byRoom[R.id]?.length||0);return `<div class="grp"><i style="background:${R.acc}"></i>${esc(R.name)} · ${livres>0?livres+' lugar(es) livre(s)':'sala lotada'}</div>`+
+      lista.filter(t=>t.room==R.id).map(t=>`<div class="card"><h4>${esc(t.n)} <span class="sit">N${t.perfil[0]} · classe ${t.cls}</span></h4><p>${esc(t.role)}</p><p class="vale"><b>Por que vale:</b> ${esc(t.vale)}</p><p class="note" style="margin:4px 0">Skills: ${t.perfil[1].map(x=>esc(x[0])).join(', ')}</p><div class="row" style="margin-top:8px"><button class="go" data-contratar="${t.id}">Contratar</button></div></div>`).join('')}).join('')||'<p class="note">Todos do banco já foram contratados. Use + Cadastrar agente para criar um novo.</p>';
+  }else{
+    h=`<div class="cap">Plantas do andar</div><p>As salas, quem está em cada uma agora e quantos lugares têm. Clique em Editar para mudar o nome ou a função da sala.</p>`+
+    ROOMS.map(R=>{const agora=agents.filter(a=>a.sit!='offline'&&onde(a)==R).length,lug=R.seats.length;
+      if(editSala==R.id)return `<div class="card"><label class="grp" style="margin:0 0 4px">Nome</label><input id="es-n" value="${esc(R.name)}" style="width:100%;min-height:40px;border-radius:10px;border:1px solid var(--line);padding:0 10px;font:15px Inter,sans-serif;background:var(--bg);color:var(--ink)"><label class="grp" style="margin:10px 0 4px">Função da sala</label><textarea id="es-d">${esc(R.desc)}</textarea><div class="row"><button class="go" data-salvarsala="${R.id}">Salvar</button><button data-editsala="">Cancelar</button></div></div>`;
+      return `<div class="card"><h4><i style="background:${R.acc}"></i>${esc(R.name)}</h4><p>${esc(R.desc)}</p><p class="note" style="margin:4px 0">${agora} pessoa(s) agora · ${lug} lugares · ${(byRoom[R.id]||[]).length} da equipe</p><div class="occ"><i style="width:${lug?Math.min(100,100*agora/lug):0}%"></i></div><div class="row" style="margin-top:10px"><button data-room="${R.id}">Ver sala</button><button data-editsala="${R.id}">Editar</button></div></div>`}).join('');
+  }
+  side.innerHTML=tabs+h+(db?'':'<p class="note">Sem o banco do Claude, as mudanças na equipe valem só até recarregar a página. Abra pelo link do Claude para salvar.</p>');
+  pintarAvatares();
 }
 function showBoard(){
   view='tarefas';sel=null;selRoom=null;follow=null;
@@ -660,9 +783,9 @@ function showRoom(R,zoom=true){
   view='sala';sel=null;follow=null;selRoom=R;
   const ppl=byRoom[R.id]||[];
   side.innerHTML=`<h2>${esc(R.name)}</h2><p>${esc(R.desc)}</p>
-  ${ppl.length?`<h3>Quem trabalha aqui</h3><div class="list">${ppl.map(a=>`<button data-agent="${a.id}"><i style="background:${a.shirt}"></i>${esc(a.n)}<em>N${a.nv} · ${esc(a.cls||'humano')}</em></button>`).join('')}</div>`:''}
-  <div class="row"><button data-back>Voltar à equipe</button></div>`;
-  if(zoom){const[x,y]=P(R.x0+4.5,R.y0+4,10);focus(x,y,Math.min(cw/360,ch/260,2.4))}
+  ${ppl.length?`<h3>Quem trabalha aqui</h3>${ppl.map(pessoa).join('')}`:'<p class="note">Ninguém da equipe tem estação fixa aqui.</p>'}
+  <p class="note">${R.seats.length} lugares</p><div class="row"><button data-back>Voltar à equipe</button></div>`;pintarAvatares();
+  if(zoom){const[x,y]=P(R.x0+R.w/2,R.y0+4,10);focus(x,y,Math.min(cw/(R.w*40),ch/260,2.4))}
 }
 function mini(a){const m=document.createElement('canvas');m.width=32;m.height=36;const c=m.getContext('2d');const s={...a,moving:false,sitting:false,front:true,fx:1};drawAgent(c,s,16,33,0,false);return m}
 function abaHTML(a){
@@ -672,7 +795,7 @@ function abaHTML(a){
     ${(()=>{const l=licoes(a);return l.total?`<h3>Aprendeu com você</h3><ul>${[...l.ok,...l.aj,...l.no].map(x=>`<li>${esc(x.replace(/^- /,''))}</li>`).join('')}</ul>`:'<h3>Aprendeu com você</h3><p class="note">Ainda nada. Cada aprovação, ajuste ou descarte vira um aprendizado que ele usa nas próximas tarefas.</p>'})()}
     ${PY[a.id]?'<p class="note">Este agente também tem uma versão em Python no repositório softhouse.</p>':''}
     <div class="row"><button id="b-seguir">${follow==a?'Parar de seguir':'Seguir com a câmera'}</button></div>`;
-  if(aba=='skills')return `<h3>Skills</h3>${a.sk.map(([n,v])=>`<div class="skill"><span>${esc(n)}</span><span class="bar" title="${v} de 5"><i style="width:${v*20}%"></i></span></div>`).join('')}
+  if(aba=='skills')return `${a.skill?`<h3>Skill completa</h3><div class="deliv">${esc(a.skill)}</div>`:''}<h3>Skills</h3>${a.sk.map(([n,v])=>`<div class="skill"><span>${esc(n)}</span><span class="bar" title="${v} de 5"><i style="width:${v*20}%"></i></span></div>`).join('')}
     <h3>O que ele conhece</h3><ul>${a.sabe.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
     <h3>Fora do escopo: ele para e chama alguém</h3><ul>${a.nao.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
   return `<div id="ajw">${ajusteForm()}</div><div id="tlist">${listaHTML(tasks.filter(t=>t.agente==a.id),false)}</div>`;
@@ -681,7 +804,8 @@ function showAgent(a){
   view='agente';sel=a;selRoom=null;if(ajusteId&&byId[ajusteId]?.agente!=a.id)ajusteId=null;
   const humano=a.st=='humano';
   side.innerHTML=`<div class="who"><span id="av"></span><div><h2>${esc(a.n)}</h2><div>${esc(a.role)}</div></div></div>
-  <div class="row" style="margin-top:10px"><span class="tag ${a.st}">${stLabel[a.st]}</span><span class="tag planejado">N${a.nv} · ${esc(NIVEL[a.nv])}</span><button data-room="${a.room}" style="min-height:32px">${esc(RM[a.room].name)}</button></div>
+  <div class="row" style="margin-top:10px"><span class="sit s-${sitAgora(a)}">${a.st=='humano'?'Humano':SIT[sitAgora(a)]}</span><span class="tag planejado">N${a.nv} · ${esc(NIVEL[a.nv])}</span><button data-room="${a.room}" style="min-height:32px">${esc(RM[a.room].name)}</button><button id="b-editar" style="min-height:32px">Editar ficha</button></div>
+  ${a.sistema?`<div class="row"><a class="go" href="${esc(a.sistema)}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:10px;text-decoration:none;font-weight:600;font-size:14px">Abrir o projeto de ${esc(a.n)}</a></div>`:''}
   ${humano?`<h3>Papel</h3><p>Pessoa responsável pela empresa. Aprova as tarefas de classe B, D e E que os agentes entregam.</p><div class="row"><button id="b-ver">Ver tarefas para aprovar</button><button data-back>Voltar à equipe</button></div>`:`
   <p class="warn" id="msg" hidden></p>
   <div id="cmd-area" ${sample?'':'hidden'}><h3>Dar um comando</h3><textarea id="cmd" placeholder="Ex.: Qualifique esta oportunidade: clínica com 3 unidades quer automatizar a confirmação de consultas pelo WhatsApp."></textarea>
@@ -695,7 +819,15 @@ function showAgent(a){
 }
 side.addEventListener('click',async e=>{
   const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-  if(d.room)showRoom(RM[d.room]);
+  if(d.painel){painel=d.painel;editSala=null;overview()}
+  else if(d.ft){filtroT=d.ft;overview()}
+  else if(d.novo)abrirFicha(null);
+  else if(d.contratar){const t=TALENTOS.find(x=>x.id==d.contratar);b.disabled=true;const{vale,...rest}=t;await salvarAgente(t.id,{...rest,contratado:true,demitido:false,em:Date.now()});painel='equipe';overview();const a=agById(t.id);if(a){showAgent(a);follow=a}}
+  else if(d.recontratar){await salvarAgente(d.recontratar,{demitido:false});filtroT='todos';painel='equipe';overview()}
+  else if(d.editsala!==undefined){editSala=d.editsala||null;overview()}
+  else if(d.salvarsala){const R=RM[d.salvarsala],n=$('es-n').value.trim(),ds=$('es-d').value.trim();if(!n)return;editSala=null;await salvarSala(R.id,{name:n,desc:ds})}
+  else if(b.id=='b-editar')abrirFicha(sel);
+  else if(d.room)showRoom(RM[d.room]);
   else if(d.agent){const a=agById(d.agent);aba='comando';showAgent(a);const[x,y]=iso(a.x+.5,a.y+.5);focus(x,y-16,Math.min(cw/300,2.6))}
   else if('back' in d)overview();
   else if(d.aba){aba=d.aba;showAgent(sel)}
@@ -734,12 +866,116 @@ async function acao(b){
   else if(d.re){fila.push(d.re);bombear();atualizar()}
   else if(d.copy){const t=byId[d.copy];try{await navigator.clipboard.writeText(t.entregavel||'');b.textContent='Copiado'}catch{b.textContent='Não deu para copiar'}}
 }
+/* ---------- equipe: ficha, contratação, salas ---------- */
+let equipeDocs={},salasDocs={};
+function aplicarSalas(){Object.values(salasDocs).forEach(d=>{const R=RM[d.id];if(R){if(d.name)R.name=d.name;if(d.desc!==undefined)R.desc=d.desc}})}
+function aplicarEquipe(){
+  const antes=new Map(agents.map(a=>[a,a.home]));
+  Object.values(equipeDocs).forEach(d=>{
+    let a=agById(d.id);
+    if(d.demitido){if(a){agents.splice(agents.indexOf(a),1);if(sel==a){sel=null;follow=null}}return}
+    if(!a){const base=TEAM.find(t=>t.id==d.id)||(d.contratado?d:null);if(!base)return;a=mkAgent({...base},agents.length+3);agents.push(a);const R=RM.recepcao;a.x=R.x0+4;a.y=R.y0+8;a.chegando=true}
+    const salaAntes=a.room;
+    ['n','role','room','cls','nv','skill','hIni','hFim','dias','skin','hair','sistema','resp','sk','sabe','nao','acts'].forEach(k=>{if(d[k]!==undefined&&d[k]!==null)a[k]=d[k]});
+    if(a.room!=salaAntes&&a.st!='humano')a.shirt=corSala(a.room);
+    if(d.sit&&d.sit!=a.sit){a.sit=d.sit;a.mudouSit=true}
+  });
+  assentos();
+  agents.forEach(a=>{
+    if(a.chegando){a.chegando=false;a.where='home';go(a,a.home,true,'Chegando para o primeiro dia');a.now='Chegou agora na SoftHouse'}
+    else if(a.mudouSit){a.mudouSit=false;aplicarSit(a)}
+    else if(antes.has(a)&&antes.get(a)!==a.home&&a.sit=='trabalhando'&&mode=='livre'){a.where='home';go(a,a.home,true,'Indo para a nova estação')}
+  });
+}
+async function salvarAgente(id,patch){
+  const doc={...(equipeDocs[id]||{}),...patch,id};equipeDocs[id]=doc;
+  if(db){try{await db.doc('equipe/'+id).set(doc)}catch(e){aviso('Não consegui salvar a ficha ('+e.code+').')}}
+  aplicarEquipe();atualizar();
+}
+async function salvarSala(id,patch){
+  const doc={...(salasDocs[id]||{}),...patch,id};salasDocs[id]=doc;
+  if(db){try{await db.doc('salas/'+id).set(doc)}catch(e){aviso('Não consegui salvar a sala ('+e.code+').')}}
+  aplicarSalas();overview();
+}
+window.claude?.use?.('db')?.then(d=>{if(!d)return;
+  d.collection('equipe').onSnapshot(snap=>{equipeDocs={};snap.docs.forEach(x=>{const v=x.data();if(v&&v.id)equipeDocs[v.id]=v});aplicarEquipe();if(view=='equipe')overview();else atualizar()},()=>{});
+  d.collection('salas').onSnapshot(snap=>{salasDocs={};snap.docs.forEach(x=>{const v=x.data();if(v&&v.id)salasDocs[v.id]=v});aplicarSalas();if(view=='equipe')overview()},()=>{});
+});
+let fEdit=null,fSit='trabalhando',fDias=[],fVis=null,fConf=false;
+function abrirFicha(a){
+  fEdit=a;fConf=false;fSit=a?.sit||'trabalhando';fDias=a?.dias?[...a.dias]:[1,2,3,4,5];fVis=a?{skin:a.skin,hair:a.hair}:{skin:pick(SK),hair:pick(HR)};
+  const box=$('ficha');box.hidden=false;renderFicha();
+}
+function fichaVals(){return{n:$('f-n').value.trim(),role:$('f-role').value.trim(),room:$('f-room').value,cls:$('f-cls')?.value,nv:+$('f-nv').value,skill:$('f-skill').value.trim(),hIni:$('f-hi').value,hFim:$('f-hf').value,sistema:$('f-sis').value.trim()}}
+function renderFicha(){
+  const a=fEdit,novo=!a,hum=a?.st=='humano';
+  const prev=$('f-n')?fichaVals():null;
+  const v=prev||{n:a?.n||'',role:a?.role||'',room:a?.room||'comercial',cls:a?.cls||'A',nv:a?.nv||1,skill:a?.skill||'',hIni:a?.hIni||'',hFim:a?.hFim||'',sistema:a?.sistema||''};
+  const R=RM[v.room];
+  $('ficha').innerHTML=`<div class="dlg" role="dialog" aria-modal="true" aria-label="Ficha"><button class="x" data-fx="1" aria-label="Fechar">×</button>
+  <div class="who"><canvas id="f-av" width="32" height="36"></canvas><div><h2 style="margin:0">${novo?'Novo agente':esc(a.n)}</h2><div style="font-size:14px;color:var(--mute)">${novo?'Cadastre um agente seu':esc(a.role)+' · '+esc(R.name)}</div>${a?`<div style="font-size:13px;color:var(--mute)">${esc(a.now||'')}</div>`:''}</div></div>
+  ${a&&!hum?`<div class="box2"><b>O que entrega</b>${esc(a.resp.join('. '))}</div><div class="box2 fora"><b>Fora do escopo</b>${esc(a.nao.join('. ')||'Nada definido ainda.')}</div>`:''}
+  <label for="f-n">Nome exibido</label><input id="f-n" value="${esc(v.n)}">
+  <label for="f-role">Função</label><input id="f-role" value="${esc(v.role)}">
+  <label for="f-room">Departamento</label><select id="f-room">${ROOMS.filter(q=>!['descanso','reuniao','squad'].includes(q.id)).map(q=>`<option value="${q.id}" ${q.id==v.room?'selected':''}>${esc(q.name)}</option>`).join('')}</select>
+  ${hum?'':`<div class="hrs"><div><label for="f-nv">Nível</label><select id="f-nv">${Object.entries(NIVEL).map(([k,n])=>`<option value="${k}" ${k==v.nv?'selected':''}>N${k} · ${esc(n)}</option>`).join('')}</select></div>
+  <div><label for="f-cls">Classe de autonomia</label><select id="f-cls">${'ABCDE'.split('').map(c=>`<option value="${c}" ${c==v.cls?'selected':''}>${c}</option>`).join('')}</select></div></div>`}
+  ${hum?`<input type="hidden" id="f-nv" value="7">`:''}
+  <label for="f-skill">Skill completa (escrita por você)</label><textarea id="f-skill" placeholder="Descreva tudo que este agente cobre, o que não cobre e o que entrega. Ele lê isso antes de cada tarefa.">${esc(v.skill)}</textarea>
+  <label for="f-sis">Projeto ou sistema ligado</label><input id="f-sis" value="${esc(v.sistema)}" placeholder="https://... link do projeto em que ele trabalha">
+  <label>Situação</label><div class="seg">${Object.entries(SIT).map(([k,n])=>`<button data-fsit="${k}" class="${fSit==k?'on':''}">${n}</button>`).join('')}</div>
+  <label>Horário de trabalho</label><div class="hrs"><input id="f-hi" type="time" value="${esc(v.hIni)}" aria-label="Início"><input id="f-hf" type="time" value="${esc(v.hFim)}" aria-label="Fim"></div>
+  <label>Dias</label><div class="dias">${DIAS.map((n,i)=>`<button data-fdia="${i}" class="${fDias.includes(i)?'on':''}" aria-pressed="${fDias.includes(i)}">${n}</button>`).join('')}</div>
+  <p class="note" style="margin-top:8px">Fora do horário ou dos dias marcados, ele vai sozinho para o lounge. Deixe o horário vazio para trabalhar o dia todo.</p>
+  <label>Visual</label><button data-fvis="1" style="width:100%">Sortear aparência</button>
+  ${a?.sistema?`<div class="row"><a class="go" href="${esc(a.sistema)}" target="_blank" rel="noopener" style="flex:1;display:flex;justify-content:center;align-items:center;min-height:44px;border-radius:10px;text-decoration:none;font-weight:600">Abrir o projeto de ${esc(a.n)}</a></div>`:''}
+  <p class="warn" id="f-msg" hidden></p>
+  ${fConf?`<div class="box2 fora"><b>Desligar ${esc(a.n)}?</b>Ele sai do escritório e vai para ex-colaboradores. As tarefas dele continuam no histórico e você pode recontratar depois.<div class="row"><button class="danger" data-fdeslok="1">Confirmar desligamento</button><button data-fdesl="0">Cancelar</button></div></div>`:''}
+  <div class="row"><button class="go" data-fsave="1" style="flex:1">${novo?'Contratar':'Salvar'}</button>${a?'<button data-floc="1">Localizar</button>':''}${a&&!hum&&!fConf?'<button class="danger" data-fdesl="1">Desligar</button>':''}</div></div>`;
+  const c=$('f-av').getContext('2d');drawAgent(c,{...(a||{st:'ativo',acc:''}),...fVis,shirt:a?.st=='humano'?a.shirt:corSala(v.room),moving:false,sitting:false,front:true,fx:1},16,33,0,false);
+}
+function fecharFicha(){$('ficha').hidden=true;$('ficha').innerHTML='';fEdit=null}
+$('ficha').addEventListener('click',async e=>{
+  if(e.target.id=='ficha'){fecharFicha();return}
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.fx)fecharFicha();
+  else if(d.fsit){fSit=d.fsit;renderFicha()}
+  else if(d.fdia){const i=+d.fdia;fDias=fDias.includes(i)?fDias.filter(x=>x!=i):[...fDias,i].sort();renderFicha()}
+  else if(d.fvis){fVis={skin:pick(SK),hair:pick(HR)};renderFicha()}
+  else if(d.fdesl){fConf=d.fdesl=='1';renderFicha()}
+  else if(d.fdeslok){const a=fEdit;fecharFicha();await salvarAgente(a.id,{demitido:true,n:a.n,role:a.role,room:a.room});overview()}
+  else if(d.floc){const a=fEdit;fecharFicha();showAgent(a);follow=a}
+  else if(d.fsave){const v=fichaVals(),m=$('f-msg');
+    if(!v.n||!v.role){m.textContent='Preencha o nome e a função.';m.hidden=false;return}
+    if(v.sistema&&!/^https?:\/\//.test(v.sistema)){m.textContent='O link do projeto precisa começar com https://';m.hidden=false;return}
+    if((v.hIni&&!v.hFim)||(!v.hIni&&v.hFim)){m.textContent='Preencha o início e o fim do horário, ou deixe os dois vazios.';m.hidden=false;return}
+    b.disabled=true;
+    const patch={...v,sit:fSit,dias:fDias,...fVis};if(fEdit?.st=='humano'){delete patch.cls;delete patch.nv}
+    if(fEdit){await salvarAgente(fEdit.id,patch);const a=agById(fEdit.id);fecharFicha();if(a)showAgent(a)}
+    else{const id='ag-'+Date.now().toString(36);await salvarAgente(id,{...patch,contratado:true,demitido:false,em:Date.now(),resp:[v.role],acts:['Trabalhando: '+v.role],perfil:[v.nv,[],[],[]],sk:[],sabe:[],nao:[]});fecharFicha();painel='equipe';const a=agById(id);if(a){showAgent(a);follow=a}}
+  }
+});
+$('ficha').addEventListener('change',e=>{if(e.target.id=='f-room')renderFicha()});
+addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('ficha').hidden)fecharFicha()});
+
+/* ---------- topo: relógio, contadores e legenda ---------- */
+function painelTopo(){
+  const d=new Date(),h=d.getHours();$('hora').textContent=d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+  $('turno').textContent=h<6?'Madrugada':h<12?'Turno da manhã':h<18?'Turno da tarde':'Turno da noite';
+  const on=agents.filter(a=>a.sit!='offline'),c={trabalhando:0,descanso:0,reuniao:0};on.forEach(a=>c[sitAgora(a)]++);
+  $('k-trab').textContent=c.trabalhando;$('k-desc').textContent=c.descanso;$('k-reu').textContent=c.reuniao;
+  const cont={};on.forEach(a=>{const R=onde(a);if(R)cont[R.id]=(cont[R.id]||0)+1});
+  $('legend').innerHTML=ROOMS.map(R=>`<button data-room="${R.id}" class="${selRoom==R?'on':''}"><i style="background:${R.acc}"></i>${esc(R.name)} · ${cont[R.id]||0}</button>`).join('');
+  side.querySelectorAll('[data-sit]').forEach(el=>{const a=agById(el.dataset.sit);if(a){const s=sitAgora(a);el.className='sit s-'+s;el.textContent=SIT[s]}});
+}
+$('legend').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showRoom(RM[b.dataset.room])});
+setInterval(painelTopo,1000);
 $('b-tarefas').onclick=showBoard;
 setInterval(()=>{if(sel&&$('now'))$('now').textContent=sel.now},800);
 
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({mode,sel:sel?.id||null,draft}));
-const start=d=>{overview();if(d&&d.draft)draft=String(d.draft);if(d&&d.sel){const a=agents.find(q=>q.id==d.sel);if(a)showAgent(a)}if(d&&d.mode&&d.mode!='livre')setMode(d.mode);
+const start=d=>{overview();painelTopo();if(d&&d.draft)draft=String(d.draft);if(d&&d.sel){const a=agents.find(q=>q.id==d.sel);if(a)showAgent(a)}if(d&&d.mode&&d.mode!='livre')setMode(d.mode);
   if(!d||!d.mode){[1,2,3,4].forEach(()=>{const a=pick(agents.filter(q=>q.where=='home'));a.where='out';a.timer=rnd(4,10);const s=pick(RM.descanso.spots);a.x=s.x;a.y=s.y;a.sitting=false;a.now='Pausa para o café'})}
   requestAnimationFrame(frame)};
 hot?.ready?hot.ready(start):start(hot?.data??{});
